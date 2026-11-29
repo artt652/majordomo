@@ -113,8 +113,13 @@ body, html {
 			// preview the colour theme without saving
 			$('input[name="theme"]').change(function() {
 				var dark = this.value == 'dark';
+				var home = (typeof homeThemes !== 'undefined') ? homeThemes[dark ? 'dark' : 'light'] : null;
+				if (home) {
+					$('link#home_theme').attr('href', home.base);
+					$('link#home_theme_custom').attr('href', home.custom);
+				}
 				$('link[rel="stylesheet"]').each(function() {
-					if (this.id == 'theme') return;
+					if (this.id == 'theme' || this.id == 'home_theme' || this.id == 'home_theme_custom') return;
 					var href = $(this).attr('href');
 					if (dark) {
 						href = href.replace('bootstrap.min.css', 'bootstrap_dark.min.css').replace('ui-lightness', 'ui-darkness').replace('stl_light.css', 'stl_dark.css');

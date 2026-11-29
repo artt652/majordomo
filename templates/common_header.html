@@ -17,7 +17,10 @@
 [#endif#]
 <script type="text/javascript">var adminThemes = [#ADMIN_THEMES_JSON#];</script>
 [#else#]
+[#if HOME_THEME_BASE_CSS!=""#]
+[#else#]
 <link rel="stylesheet" id="theme" href="<#ROOTHTML#>3rdparty/bootstrap/css/bootstrap.min.css" type="text/css">
+[#endif#]
 [#endif#]
 
 <script type="text/javascript" src="<#ROOTHTML#>3rdparty/bootstrap/js/bootstrap.min.js"></script>

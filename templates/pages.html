@@ -4,9 +4,16 @@
 <title>MajorDoMo</title>
 [#inc common_header.html#]
 <link href="<#ROOTHTML#>css/stl.css" rel="stylesheet" type="text/css"/>
-<link href="<#ROOTHTML#>css/stl_<#SETTINGS_THEME#>.css" rel="stylesheet" type="text/css"/>
+<link href="<#ROOTHTML#>css/stl_[#if HOME_THEME_SCHEME!=""#][#HOME_THEME_SCHEME#][#else#]<#SETTINGS_THEME#>[#endif#].css" rel="stylesheet" type="text/css"/>
 <link type="text/css" rel="stylesheet" href="<#ROOTHTML#>css/ui-[#if "<#SETTINGS_THEME#>"=="dark"#]dark[#else#]light[#endif#]ness/jquery-ui-1.9.1.custom.css"/>
+[#if HOME_THEME_BASE_CSS!=""#]
+<link rel="stylesheet" id="home_theme" href="[#HOME_THEME_BASE_CSS#]" type="text/css">
+[#if HOME_THEME_CUSTOM_CSS!=""#]
+<link rel="stylesheet" id="home_theme_custom" href="[#HOME_THEME_CUSTOM_CSS#]" type="text/css">
+[#endif#]
+[#else#]
 <link rel="stylesheet" href="<#ROOTHTML#>3rdparty/bootstrap/css/bootstrap[#if "<#SETTINGS_THEME#>"=="dark"#]_dark[#endif#].min.css" type="text/css">
+[#endif#]
 <script language="javascript" type="text/javascript" src="<#ROOTHTML#>js/jquery-ui-1.9.1.custom.min.js"></script>
 <style>
 #body_background {

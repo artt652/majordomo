@@ -58,6 +58,12 @@ class application extends module
             }
         }
         Define('THEME', $theme);
+        setHomeThemeOut($out);
+        // ?theme= applies to one request only: pass it on to the frames of the page
+        if (!defined('HOME_THEME_QUERY')) {
+            $theme_param = isset($_GET['theme']) ? (string)$_GET['theme'] : '';
+            Define('HOME_THEME_QUERY', preg_match('/^[a-z0-9_-]{1,32}$/', $theme_param) ? '?theme=' . $theme_param : '');
+        }
 
         if ($this->action == 'ajaxgetglobal') {
             header("HTTP/1.0: 200 OK\n");
