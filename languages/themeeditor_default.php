@@ -35,6 +35,7 @@ $dictionary = array(
 	'THEMEEDITOR_ERR_EXISTS'		=> 'A theme with this name already exists',
 	'THEMEEDITOR_ERR_READ'			=> 'Cannot read the base theme',
 	'THEMEEDITOR_ERR_WRITE'			=> 'Cannot write the theme folder',
+	'THEMEEDITOR_WARN_NOT_LISTED'	=> 'The folder was created, but the system does not list this theme',
 );
 
 foreach($dictionary as $key => $value) {

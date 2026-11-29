@@ -82,14 +82,17 @@
 
 		<hr style="margin:12px 0;">
 
-		<form method="post" action="?" id="te-form">
-			<input type="hidden" name="mode" value="save">
-			<input type="hidden" name="area" id="te-f-area" value="admin">
-			<input type="hidden" name="scheme" id="te-f-scheme" value="light">
-			<input type="hidden" name="base" id="te-f-base" value="">
+		<form method="post" action="" id="te-form">
+			[#if MD!=""#]<input type="hidden" name="md" value="[#MD#]">[#endif#]
+			[#if INST!=""#]<input type="hidden" name="inst" value="[#INST#]">[#endif#]
+			[#if REQ_ACTION!=""#]<input type="hidden" name="action" value="[#REQ_ACTION#]">[#endif#]
+			<input type="hidden" name="te_do" value="save">
+			<input type="hidden" name="te_area" id="te-f-area" value="admin">
+			<input type="hidden" name="te_scheme" id="te-f-scheme" value="light">
+			<input type="hidden" name="te_base" id="te-f-base" value="">
 			<div class="form-group">
 				<label><#LANG_THEMEEDITOR_NAME#></label>
-				<input type="text" name="name" id="te-name" class="form-control" placeholder="mytheme" pattern="[a-z0-9_]+">
+				<input type="text" name="te_name" id="te-name" class="form-control" placeholder="mytheme" pattern="[a-z0-9_]+">
 			</div>
 			<button type="submit" class="btn btn-success" id="te-save"><i class="glyphicon glyphicon-floppy-disk"></i> <#LANG_THEMEEDITOR_SAVE#></button>
 			<button type="button" class="btn btn-default" id="te-reset"><#LANG_THEMEEDITOR_RESET#></button>

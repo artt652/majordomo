@@ -35,6 +35,7 @@ $dictionary = array(
 	'THEMEEDITOR_ERR_EXISTS'		=> 'Тема с таким именем уже существует',
 	'THEMEEDITOR_ERR_READ'			=> 'Не удалось прочитать базовую тему',
 	'THEMEEDITOR_ERR_WRITE'			=> 'Не удалось записать папку темы',
+	'THEMEEDITOR_WARN_NOT_LISTED'	=> 'Папка создана, но система не видит эту тему в списке',
 );
 
 foreach($dictionary as $key => $value) {

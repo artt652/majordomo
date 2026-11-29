@@ -59,13 +59,40 @@ class themeeditor extends module
 
     function admin(&$out)
     {
-        if (gr('mode') == 'save') {
-            $res = $this->saveFork(gr('area'), gr('scheme'), gr('base'), gr('name'), $this->readTokens());
-            if ($res['ok']) {
-                $this->redirect('?ok_msg=' . urlencode($res['msg'])
-                    . '&new_theme=' . urlencode($res['id']) . '&new_area=' . urlencode($res['area']));
+        $newId = '';
+        $newArea = '';
+
+        // mirror the routing params of the current URL into the form, so the POST lands on this same page
+        foreach (array('md' => 'MD', 'inst' => 'INST', 'action' => 'REQ_ACTION') as $param => $key) {
+            $v = gr($param);
+            if (is_string($v) && $v != '') {
+                $out[$key] = htmlspecialchars($v);
             }
-            $out['ERR_MSG'] = htmlspecialchars($res['msg']);
+        }
+
+        if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST') {
+            $this->log('POST reached the module: te_do=' . gr('te_do') . ' keys=' . implode(',', array_keys($_POST)));
+        }
+
+        if (gr('te_do') == 'save') {
+            $this->log('save requested: area=' . gr('te_area') . ' scheme=' . gr('te_scheme')
+                . ' base=' . gr('te_base') . ' name=' . gr('te_name') . ' root=' . ROOT);
+            $res = $this->saveFork(gr('te_area'), gr('te_scheme'), gr('te_base'), gr('te_name'), $this->readTokens());
+            $this->log('save result: ' . ($res['ok'] ? 'OK ' : 'FAIL ') . $res['msg']);
+            if ($res['ok']) {
+                // no redirect: show the result right here
+                $out['OK_MSG'] = htmlspecialchars($res['msg'] . ' [' . $res['dir'] . ']');
+                $newId = $res['id'];
+                $newArea = $res['area'];
+                $listed = getThemeFolders($newArea);
+                $this->log('listed by getThemeFolders: ' . (isset($listed[$newId]) ? 'yes' : 'NO'));
+                if (!isset($listed[$newId])) {
+                    $out['ERR_MSG'] = htmlspecialchars($this->lang('THEMEEDITOR_WARN_NOT_LISTED',
+                        'The folder was created, but the system does not list this theme'));
+                }
+            } else {
+                $out['ERR_MSG'] = htmlspecialchars($res['msg']);
+            }
         }
 
         $ok = gr('ok_msg');
@@ -78,8 +105,10 @@ class themeeditor extends module
         }
 
         // offer to switch to the theme just saved (only if it really exists)
-        $newId = gr('new_theme');
-        $newArea = gr('new_area');
+        if ($newId == '') {
+            $newId = gr('new_theme');
+            $newArea = gr('new_area');
+        }
         if ($newId != '' && in_array($newArea, array('admin', 'home'), true)) {
             $all = getThemeFolders($newArea);
             if (isset($all[$newId])) {
@@ -89,6 +118,13 @@ class themeeditor extends module
         }
 
         $out['THEMES_JSON'] = json_encode($this->listBases(), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP);
+    }
+
+    private function log($msg)
+    {
+        if (function_exists('DebMes')) {
+            DebMes('themeeditor: ' . $msg, 'themeeditor');
+        }
     }
 
     // bs5 themes of both areas that can be forked
@@ -190,6 +226,7 @@ class themeeditor extends module
         $css = rtrim($base) . "\n\n" . $this->buildCss($t, $scheme);
 
         if (!@mkdir($dstDir, 0755)) {
+            $this->log('mkdir failed: ' . $dstDir);
             return $this->fail($this->lang('THEMEEDITOR_ERR_WRITE', 'Cannot write the theme folder'));
         }
         if (@file_put_contents($dstDir . 'custom.css', $css) === false) {
@@ -200,8 +237,12 @@ class themeeditor extends module
             @copy($srcDir . 'blockly.css', $dstDir . 'blockly.css');
         }
 
+        clearstatcache();
+        $this->log('written: ' . $dstDir . ' custom.css=' . (is_file($dstDir . 'custom.css') ? filesize($dstDir . 'custom.css') . ' bytes' : 'MISSING'));
+
         return array(
             'ok' => true,
+            'dir' => $dstDir,
             'id' => 'bs5-' . $dstFolder,
             'area' => $area,
             'msg' => $this->lang('THEMEEDITOR_SAVED', 'Theme saved') . ': bs5-' . $dstFolder,
