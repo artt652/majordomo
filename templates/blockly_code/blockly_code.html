@@ -791,7 +791,7 @@ function ajaxAutosave(action) {
 				
 				$("#restoreCodeList").html('');
 				while (i <= responseArray.length) {
-					$("#restoreCodeList").append('<tr><th scope="row" style="vertical-align: middle;">'+responseArray[i].name+'</th><td style="vertical-align: middle;">'+responseArray[i].create+'</td><td style="cursor:pointer;vertical-align: middle;"><a href="javascript://" onclick="seeCodeFunc(\''+responseArray[i].code+'\')"><i class="glyphicon glyphicon-eye-open" style="font-size: 1.5rem;"></i></a></td><td style="vertical-align: middle;"><button type="button" class="btn btn-default mj-c-warning btn-xs" onclick="if(confirm(\'<#LANG_ARE_YOU_SURE#>\')) setValueEditor(\''+responseArray[i].code+'\');"><#LANG_CODEEDITOR_RESTORE#></button></td></tr>');
+					$("#restoreCodeList").append('<tr><th scope="row" style="vertical-align: middle;">'+responseArray[i].name+'</th><td style="vertical-align: middle;">'+responseArray[i].create+'</td><td style="cursor:pointer;vertical-align: middle;"><a href="javascript://" onclick="seeCodeFunc(\''+responseArray[i].code+'\')"><i class="glyphicon glyphicon-eye-open" style="font-size: 15px;"></i></a></td><td style="vertical-align: middle;"><button type="button" class="btn btn-default mj-c-warning btn-xs" onclick="if(confirm(\'<#LANG_ARE_YOU_SURE#>\')) setValueEditor(\''+responseArray[i].code+'\');"><#LANG_CODEEDITOR_RESTORE#></button></td></tr>');
 					i++;
 				}
 			}
@@ -836,7 +836,7 @@ window.modalRestoreCode = modalRestoreCode;
 			<div class="modal-body" style="padding: 20px 20px 0px 20px;">
 				<div style="row">
 					<div style="max-height: 350px;overflow: auto;" id="restoreCodeTable">
-						<table class="table" style="font-size: 1.2rem;text-align: center;">
+						<table class="table" style="font-size: 12px;text-align: center;">
 							<thead class="thead-dark">
 								<tr>
 									<th scope="col"><#LANG_NAME#></th>

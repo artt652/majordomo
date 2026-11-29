@@ -80,7 +80,7 @@
                         <h3 class="panel-title">
                             <i class="glyphicon glyphicon-search" style="margin-right: 10px;vertical-align: text-top;cursor: pointer;" onclick="$('#filter_modules').val('{$item.TITLE}');filterSearch();$('#mdmGlobalSearchModal').modal('show');"></i> {$item.TITLE} {if $item.TITLE == 'SDevices'}<i class="glyphicon glyphicon-question-sign" style="font-size:12px;color:#ffffff;cursor:help;" title="{$smarty.const.LANG_CLASS_HINT_SDEVICES}"></i>{else}{if $item.TITLE == 'Computer' OR $item.TITLE == 'systemStates' OR $item.TITLE == 'OperationalModes' OR $item.TITLE == 'Timer'}<i class="glyphicon glyphicon-question-sign" style="font-size:12px;color:#ffffff;cursor:help;" title="{$smarty.const.LANG_CLASS_HINT_SYSTEM}"></i>{/if}{/if}
                         </h3>
-                        {if $item.DESCRIPTION!=''}<div style="font-size: 1rem;padding-left: 30px;">{$item.DESCRIPTION}</div>{/if}
+                        {if $item.DESCRIPTION!=''}<div style="font-size: 10px;padding-left: 30px;">{$item.DESCRIPTION}</div>{/if}
                     </div>
                     <div class="col-lg-4 col-md-4 col-sm-5 col-xs-3 text-right" style="flex: none;width: auto;">
                         <div class="btn-group btn-group-xs">
@@ -103,12 +103,12 @@
                     <li style="padding: 5px;display: block;border: 0px;border-radius: 0px;border-bottom: 1px solid #ddd;">
                         <div class="row">
                             <div class="col-md-12">
-                                <a href="{$smarty.const.ROOTHTML}panel/class/{$item.ID}/object/{$object.ID}.html">{$object.TITLE}</a> {if $object.DESCRIPTION != ''}<span style="font-size: 1rem;color: gray;vertical-align: middle;">→ {$object.DESCRIPTION}</span>{/if}
+                                <a href="{$smarty.const.ROOTHTML}panel/class/{$item.ID}/object/{$object.ID}.html">{$object.TITLE}</a> {if $object.DESCRIPTION != ''}<span style="font-size: 10px;color: gray;vertical-align: middle;">→ {$object.DESCRIPTION}</span>{/if}
                                 {if $object.KEY_DATA!=""} → <i>{$object.KEY_DATA}</i>{/if}
                                 {if isset($object.METHODS)}
                                 <div style="padding-left: 10px">
                                     {foreach $object.METHODS as $method}
-                                    <p style="color: gray;font-size: 1.2rem;margin: 0px;">↳
+                                    <p style="color: gray;font-size: 12px;margin: 0px;">↳
                                         <span class="label label-primary" style="margin-bottom: 5px;">{$smarty.const.LANG_METHOD}:
                                          <a style="color: white;text-decoration: none;"
                                          href="{$smarty.const.ROOTHTML}panel/class/{$item.ID}/object/{$object.ID}.html?tab=methods&overwrite=1&method_id={$method.ID}">{$method.TITLE}</a></span></p>

@@ -17,9 +17,9 @@
 								<i class="glyphicon glyphicon-search" style="color: silver;margin-right: 10px;vertical-align: top;cursor: pointer;" onclick="$('#filter_modules').val('[#TITLE#]');filterSearch();$('#mdmGlobalSearchModal').modal('show');"></i>
 								[#if "<#IS_SET_CLASS_ID#>"!="1"#][#CLASS_ID#] - [#endif IS_SET_CLASS_ID#]<b>[#TITLE#]</b>
 								
-								[#if KEEP_HISTORY != 0#]<p style="color: gray;font-size: 1.2rem;margin: 0px;">↳ <span class="label label-warning"><#LANG_HISTORY#>: [#KEEP_HISTORY#] <#LANG_DAYS#></span></p>[#endif#]
-								[#if VALIDATION_TYPE != 0#]<p style="color: gray;font-size: 1.2rem;margin: 0px;">↳ <span class="label label-info"><#LANG_VALIDATION_TYPE#></span></p>[#endif#]
-								[#if ONCHANGE != ''#]<p style="color: gray;font-size: 1.2rem;margin: 0px;">↳ <span class="label label-primary"><#LANG_CALL_METHOD#>: [#ONCHANGE#]</span></p>[#endif#]
+								[#if KEEP_HISTORY != 0#]<p style="color: gray;font-size: 12px;margin: 0px;">↳ <span class="label label-warning"><#LANG_HISTORY#>: [#KEEP_HISTORY#] <#LANG_DAYS#></span></p>[#endif#]
+								[#if VALIDATION_TYPE != 0#]<p style="color: gray;font-size: 12px;margin: 0px;">↳ <span class="label label-info"><#LANG_VALIDATION_TYPE#></span></p>[#endif#]
+								[#if ONCHANGE != ''#]<p style="color: gray;font-size: 12px;margin: 0px;">↳ <span class="label label-primary"><#LANG_CALL_METHOD#>: [#ONCHANGE#]</span></p>[#endif#]
 							</div>
 							<div class="col-lg-7 col-md-7 col-sm-12 col-xs-12">
 								<pre style="margin: 0px;" [#if DESCRIPTION==""#]class="text-muted"[#endif#]>[#if DESCRIPTION!=""#][#DESCRIPTION#][#else#]<#LANG_DESCRIPTION_IS_EMPTY#>[#endif#]</pre>

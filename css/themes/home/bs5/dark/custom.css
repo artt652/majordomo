@@ -1,0 +1,50 @@
+/* MajorDoMo home-pages dark theme for Bootstrap 5.3 (3rdparty/bootstrap5/css/bootstrap.css, data-bs-theme="dark").
+   Loaded after the Bootstrap 3 compatibility layer (3rdparty/bootstrap5/css/bootstrap3-compat.css).
+   Bootstrap and the compatibility layer follow the colour mode by themselves; here are only
+   colours set outside them: MajorDoMo templates, home widgets (devices.css), jQuery UI tabs.
+   Taken from the Bootstrap 3 dark theme (css/themes/home/bs3/dark/custom.css), Darkly greys replaced by Bootstrap 5 variables. */
+
+.device-widget.offline {
+	background-color: var(--bs-secondary-bg) !important;
+
+}
+
+.device-widget.offline,
+.device-widget.offline .device-header,
+.device-widget.offline .device-details {
+	color: #d0d0d0 !important;
+
+}
+
+.status_text.status_disabled {
+	color: #a0a0a0 !important;
+
+}
+
+.select2-container--default .select2-selection--single .select2-selection__placeholder,
+.select2-container--default .select2-selection--multiple .select2-selection__placeholder {
+	color: #b0b0b0 !important;
+
+}
+
+#tabs .ui-tabs-nav li a {
+	color: var(--bs-body-color);
+
+}
+
+#tabs .ui-tabs-nav li.ui-tabs-active a {
+	color: #2b2b2b;
+
+}
+
+/* Browser autofill (saved logins): keep the dark field instead of the light autofill background */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+	-webkit-text-fill-color: var(--bs-body-color);
+	-webkit-box-shadow: 0 0 0 1000px var(--bs-body-bg) inset;
+	box-shadow: 0 0 0 1000px var(--bs-body-bg) inset;
+	caret-color: var(--bs-body-color);
+}

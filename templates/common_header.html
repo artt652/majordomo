@@ -20,8 +20,10 @@
 		}
 		if (choice !== 'auto' && choice !== 'dark' && choice !== 'light') choice = 'light';
 		document.documentElement.setAttribute('data-theme', resolve(choice));
+		// Bootstrap 5 themes: the colour mode of Bootstrap itself
+		if ('<#MJ_THEME_BS_MODE#>') document.documentElement.setAttribute('data-bs-theme', '<#MJ_THEME_BS_MODE#>');
 
-		// panel themes: id => {scheme, css: [Bootstrap original, theme files]}
+		// panel themes: id => {scheme, bs: Bootstrap generation, css: [Bootstrap original, theme files]}
 		var themes = <#MJ_THEMES_JSON#>;
 		var themeMaxAge = 180 * 24 * 60 * 60;
 		function cookie(name) {
@@ -36,6 +38,9 @@
 			var id = cookie('panel_theme_' + scheme);
 			return has(id) && themes[id].scheme === scheme ? id : scheme;
 		}
+
+		// the theme shown now, as the server chose it
+		var current = has(variant(resolve(choice))) ? variant(resolve(choice)) : '';
 
 		window.MJDTheme = {
 			themes: themes,
@@ -54,8 +59,19 @@
 				// panel switch keeps its own theme and never changes the user theme
 				document.cookie = 'panel_theme=' + choice + '; path=/; max-age=' + themeMaxAge;
 				var id = variant(theme);
+				if (has(id) && has(current) && themes[id].bs !== themes[current].bs) {
+					// another Bootstrap generation needs its own scripts: load the page again
+					location.reload();
+					return;
+				}
 				var links = document.querySelectorAll('link[data-mj-theme="admin"]');
 				if (has(id) && links.length) {
+					current = id;
+					if (themes[id].bs >= 5) {
+						document.documentElement.setAttribute('data-bs-theme', themes[id].scheme);
+					} else {
+						document.documentElement.removeAttribute('data-bs-theme');
+					}
 					// replace the whole set of theme links in place, keeping their position in the cascade
 					var css = themes[id].css, last = links[links.length - 1];
 					for (var i = 0; i < css.length; i++) {
@@ -99,7 +115,7 @@
 <link rel="stylesheet" href="<#ROOTHTML#>css/theme-tokens.css" type="text/css">
 
 <link rel="stylesheet" href="<#ROOTHTML#>css/fontawesome-compat.css" type="text/css">
-<script type="text/javascript" src="<#ROOTHTML#>3rdparty/bootstrap/js/bootstrap.min.js"></script>
+<#MJ_THEME_SCRIPTS#>
 
 <link rel="stylesheet" type="text/css" href="<#ROOTHTML#>3rdparty/bootstrap-datetimepicker/bootstrap-datetimepicker.min.css"/>
 <script type="text/javascript" src="<#ROOTHTML#>3rdparty/moment/moment-2.31.0.min.js"></script>

@@ -11,9 +11,9 @@ $total = count($settings);
 if (isset($_GET['theme']) && !defined('SETTINGS_THEME')) {
     $mj_theme_get = $_GET['theme'];
     // a theme variant (dark-navy) keeps SETTINGS_THEME to its scheme; the variant is checked against the theme folders later
-    if (is_string($mj_theme_get) && preg_match('/^(light|dark)-[a-z0-9_]+$/', $mj_theme_get, $mj_m)) {
+    if (is_string($mj_theme_get) && preg_match('/^(bs\d+-)?(light|dark)(-[a-z0-9_]+)?$/', $mj_theme_get, $mj_m) && $mj_theme_get !== $mj_m[2]) {
         Define('SETTINGS_THEME_VARIANT', $mj_theme_get);
-        $mj_theme_get = $mj_m[1];
+        $mj_theme_get = $mj_m[2];
     }
     Define('SETTINGS_THEME', $mj_theme_get);
 }
@@ -43,10 +43,10 @@ for ($i = 0; $i < $total; $i++) {
         }
     }
     if ($settings[$i]['NAME'] == 'THEME' && !defined('SETTINGS_THEME')
-        && preg_match('/^(light|dark)-[a-z0-9_]+$/', (string)$settings[$i]['VALUE'], $mj_m)) {
+        && preg_match('/^(bs\d+-)?(light|dark)(-[a-z0-9_]+)?$/', (string)$settings[$i]['VALUE'], $mj_m) && $settings[$i]['VALUE'] !== $mj_m[2]) {
         // home pages theme variant: code that compares SETTINGS_THEME with light/dark keeps working
         Define('SETTINGS_THEME_VARIANT', $settings[$i]['VALUE']);
-        $settings[$i]['VALUE'] = $mj_m[1];
+        $settings[$i]['VALUE'] = $mj_m[2];
     }
     if (!defined('SETTINGS_' . $settings[$i]['NAME'])) {
         Define('SETTINGS_' . $settings[$i]['NAME'], $settings[$i]['VALUE']);
@@ -118,6 +118,15 @@ if (!defined('MJ_THEME_LINKS')) {
 if (!defined('MJ_THEMES_JSON')) {
     Define('MJ_THEMES_JSON', MJ_PANEL && $mj_themes_lib ? mjThemesJson('admin') : '{}');
 }
+// Bootstrap JS and the Bootstrap 5 colour mode of the page theme (common_header.html).
+$mj_theme_area = MJ_PANEL ? 'admin' : 'home';
+if (!defined('MJ_THEME_SCRIPTS')) {
+    Define('MJ_THEME_SCRIPTS', $mj_themes_lib ? mjThemeScripts($mj_theme_area, MJ_THEME) : '<script type="text/javascript" src="' . ROOTHTML . '3rdparty/bootstrap/js/bootstrap.min.js"></script>');
+}
+if (!defined('MJ_THEME_BS_MODE')) {
+    Define('MJ_THEME_BS_MODE', $mj_themes_lib ? mjThemeBsMode($mj_theme_area, MJ_THEME) : '');
+}
+
 // Bootstrap theme of the home pages (application, menu, pages, scenes).
 if (!defined('MJ_HOME_THEME_LINKS')) {
     if ($mj_themes_lib) {

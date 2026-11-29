@@ -171,7 +171,18 @@
 									$.each(['dark', 'light'], function (n, scheme) {
 										var ids = $.map(themes, function (item, id) { return item.scheme === scheme ? id : null; });
 										if (ids.length < 2) return;
-										ids.sort(function (a, b) { return a === scheme ? -1 : (b === scheme ? 1 : (a < b ? -1 : 1)); });
+										// base theme first, then Bootstrap 3 variants, then Bootstrap 5 ones
+										ids.sort(function (a, b) {
+											if (a === scheme || b === scheme) return a === scheme ? -1 : 1;
+											var ga = themes[a].bs || 3, gb = themes[b].bs || 3;
+											return ga !== gb ? ga - gb : (a < b ? -1 : 1);
+										});
+										// dark-navy -> "navy", bs5-dark -> "Bootstrap 5", bs5-dark-navy -> "Bootstrap 5: navy"
+										var themeName = function (id) {
+											var m = id.match(/^bs(\d+)-(.*)$/), name = m ? m[2] : id;
+											name = name === scheme ? '' : name.substr(scheme.length + 1);
+											return m ? 'Bootstrap ' + m[1] + (name ? ': ' + name : '') : name;
+										};
 										var label = $('input[name=mj_panel_theme][data-theme="' + scheme + '"]').closest('label');
 										var title = label.text().trim();
 										var group = $('<div class="btn-group mj-theme-variants"></div>');
@@ -179,7 +190,7 @@
 											.attr('style', label.attr('style')).append($('<span>').text(title), ' <span class="caret"></span>');
 										var menu = $('<ul class="dropdown-menu" style="left: auto; right: 0; min-width: 0; text-align: left; font-weight: normal;"></ul>');
 										$.each(ids, function (k, id) {
-											var a = $('<a href="#"></a>').text(id === scheme ? title : id.substr(scheme.length + 1));
+											var a = $('<a href="#"></a>').text(id === scheme ? title : themeName(id));
 											a.on('click', function (e) {
 												e.preventDefault();
 												e.stopPropagation();

@@ -341,6 +341,18 @@ label.checkbox {
         .row > div:has(> #breadcrumb_update):not(:has(#linkConsoleDebug)):not(:has(#breadcrumb_update a[id]:not([style*="display:none"]):not([style*="display: none"]))) {
                 display: none;
         }
+
+        /* The header row uses col-md-5 / col-md-7: Bootstrap 5 (md = 768px) keeps them side by side
+           down to 768px, Bootstrap 3 (md = 992px) stacks them. Stack them in both generations. */
+        .row:has(> div > #breadcrumb_update) {
+                display: block;
+        }
+
+        .row:has(> div > #breadcrumb_update) > div:has(> #hideMenuDiv),
+        .row:has(> div > #breadcrumb_update) > div:has(> #breadcrumb_update) {
+                width: 100%;
+                float: none;
+        }
 }
 
 /* Console form overflows narrow screens */

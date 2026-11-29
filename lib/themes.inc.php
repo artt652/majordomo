@@ -2,16 +2,17 @@
 /**
  * Bootstrap themes of the control panel (area "admin") and of the home pages (area "home").
  *
- * A theme is a folder css/themes/<area>/bs3/<scheme>[-<name>]/ with custom.css, loaded on top
+ * A theme is a folder css/themes/<area>/bs<generation>/<scheme>[-<name>]/ with custom.css, loaded on top
  * of the untouched Bootstrap original of its scheme. The scheme (light or dark) is the start of
- * the folder name. Without a folder the old 3rdparty/bootstrap/css files are used.
+ * the folder name. Bootstrap 3 themes have the folder name as id, others "bs5-<folder>".
+ * Without a folder the old 3rdparty/bootstrap/css files are used.
  */
 
 /**
  * Theme folders of an area
  *
  * @param string $area admin or home
- * @return array id => array('id' => ..., 'scheme' => light|dark, 'css' => list of URLs)
+ * @return array id => array('id', 'scheme' => light|dark, 'bs' => 3|5, 'css' => list of URLs, 'js' => list of URLs)
  */
 function mjThemeFolders($area)
 {
@@ -19,38 +20,74 @@ function mjThemeFolders($area)
     if (isset($cache[$area])) {
         return $cache[$area];
     }
-    $originals = array(
-        'admin' => array(
-            'light' => '3rdparty/bootstrap/css/bootstrap-3.4.1.min.css',
-            'dark' => '3rdparty/bootstrap/css/darkly.css',
+    $generations = array(
+        'bs3' => array(
+            'base' => array(
+                'admin' => array(
+                    'light' => '3rdparty/bootstrap/css/bootstrap-3.4.1.min.css',
+                    'dark' => '3rdparty/bootstrap/css/darkly.css',
+                ),
+                'home' => array(
+                    'light' => '3rdparty/bootstrap/css/bootstrap-3.4.1.min.css',
+                    'dark' => '3rdparty/bootstrap/css/darkly-3.3.2.min.css',
+                ),
+            ),
+            'compat' => '',
+            'js' => array(),
         ),
-        'home' => array(
-            'light' => '3rdparty/bootstrap/css/bootstrap-3.4.1.min.css',
-            'dark' => '3rdparty/bootstrap/css/darkly-3.3.2.min.css',
+        // one original for both schemes: the dark one is the Bootstrap 5 colour mode (data-bs-theme)
+        'bs5' => array(
+            'base' => array(
+                'admin' => array('light' => '3rdparty/bootstrap5/css/bootstrap.css', 'dark' => '3rdparty/bootstrap5/css/bootstrap.css'),
+                'home' => array('light' => '3rdparty/bootstrap5/css/bootstrap.css', 'dark' => '3rdparty/bootstrap5/css/bootstrap.css'),
+            ),
+            // templates are written for Bootstrap 3: the layer brings its classes and data attributes back
+            'compat' => '3rdparty/bootstrap5/css/bootstrap3-compat.css',
+            'js' => array('3rdparty/bootstrap5/js/bootstrap.bundle.js', '3rdparty/bootstrap5/js/bootstrap3-compat.js'),
         ),
     );
+    $url = function ($file) {
+        return ROOTHTML . $file . '?v=' . filemtime(ROOT . $file);
+    };
     $themes = array();
-    $dirs = isset($originals[$area]) ? glob(ROOT . 'css/themes/' . $area . '/bs3/*', GLOB_ONLYDIR) : false;
-    if ($dirs) {
+    foreach ($generations as $generation => $gen) {
+        if (!isset($gen['base'][$area])) {
+            continue;
+        }
+        $dirs = glob(ROOT . 'css/themes/' . $area . '/' . $generation . '/*', GLOB_ONLYDIR);
+        if (!$dirs) {
+            continue;
+        }
+        $files = array_merge($gen['compat'] !== '' ? array($gen['compat']) : array(), $gen['js']);
+        foreach ($files as $file) {
+            if (!is_file(ROOT . $file)) {
+                continue 2;
+            }
+        }
         sort($dirs);
         foreach ($dirs as $dir) {
-            $id = basename($dir);
+            $name = basename($dir);
             // the folder name is the theme id: it is also checked against this list when it comes from a cookie
-            if (!preg_match('/^(light|dark)(-[a-z0-9_]+)?$/', $id, $m)) {
+            if (!preg_match('/^(light|dark)(-[a-z0-9_]+)?$/', $name, $m)) {
                 continue;
             }
-            $base = $originals[$area][$m[1]];
-            $custom = 'css/themes/' . $area . '/bs3/' . $id . '/custom.css';
+            $base = $gen['base'][$area][$m[1]];
+            $custom = 'css/themes/' . $area . '/' . $generation . '/' . $name . '/custom.css';
             if (!is_file(ROOT . $base) || !is_file(ROOT . $custom)) {
                 continue;
             }
+            $id = $generation == 'bs3' ? $name : $generation . '-' . $name;
+            $css = array($url($base));
+            if ($gen['compat'] !== '') {
+                $css[] = $url($gen['compat']);
+            }
+            $css[] = $url($custom);
             $themes[$id] = array(
                 'id' => $id,
                 'scheme' => $m[1],
-                'css' => array(
-                    ROOTHTML . $base . '?v=' . filemtime(ROOT . $base),
-                    ROOTHTML . $custom . '?v=' . filemtime(ROOT . $custom),
-                ),
+                'bs' => (int)substr($generation, 2),
+                'css' => $css,
+                'js' => array_map($url, $gen['js']),
             );
         }
     }
@@ -86,13 +123,13 @@ function mjThemeId($area, $scheme)
 }
 
 /**
- * Stylesheets of the theme: Bootstrap original first, then the theme files
+ * Theme of the area for this request; without theme folders the old single-file theme
  *
  * @param string $area admin or home
  * @param string $scheme light or dark, MJ_THEME by default
- * @return array list of URLs
+ * @return array see mjThemeFolders()
  */
-function mjThemeCss($area, $scheme = null)
+function mjTheme($area, $scheme = null)
 {
     if ($scheme === null) {
         $scheme = defined('MJ_THEME') ? MJ_THEME : 'light';
@@ -101,9 +138,53 @@ function mjThemeCss($area, $scheme = null)
     $themes = mjThemeFolders($area);
     $id = mjThemeId($area, $scheme);
     if ($id !== '') {
-        return $themes[$id]['css'];
+        return $themes[$id];
     }
-    return array(ROOTHTML . '3rdparty/bootstrap/css/' . mjThemeLegacyFile($area, $scheme));
+    return array(
+        'id' => $scheme,
+        'scheme' => $scheme,
+        'bs' => 3,
+        'css' => array(ROOTHTML . '3rdparty/bootstrap/css/' . mjThemeLegacyFile($area, $scheme)),
+        'js' => array(),
+    );
+}
+
+/**
+ * Stylesheets of the theme: Bootstrap original first, then the theme files
+ *
+ * @param string $area admin or home
+ * @param string $scheme light or dark, MJ_THEME by default
+ * @return array list of URLs
+ */
+function mjThemeCss($area, $scheme = null)
+{
+    $theme = mjTheme($area, $scheme);
+    return $theme['css'];
+}
+
+/**
+ * <script> tags of the theme generation: Bootstrap 3 JS, or Bootstrap 5 with its compatibility layer
+ */
+function mjThemeScripts($area, $scheme = null)
+{
+    $theme = mjTheme($area, $scheme);
+    if (empty($theme['js'])) {
+        return '<script type="text/javascript" src="' . ROOTHTML . '3rdparty/bootstrap/js/bootstrap.min.js"></script>';
+    }
+    $html = '';
+    foreach ($theme['js'] as $js) {
+        $html .= '<script type="text/javascript" src="' . htmlspecialchars($js, ENT_QUOTES) . '"></script>';
+    }
+    return $html;
+}
+
+/**
+ * Bootstrap 5 colour mode for data-bs-theme (empty for Bootstrap 3 themes)
+ */
+function mjThemeBsMode($area, $scheme = null)
+{
+    $theme = mjTheme($area, $scheme);
+    return $theme['bs'] >= 5 ? $theme['scheme'] : '';
 }
 
 /**
@@ -140,11 +221,11 @@ function mjThemesJson($area)
 {
     $list = array();
     foreach (mjThemeFolders($area) as $id => $theme) {
-        $list[$id] = array('scheme' => $theme['scheme'], 'css' => $theme['css']);
+        $list[$id] = array('scheme' => $theme['scheme'], 'bs' => $theme['bs'], 'css' => $theme['css']);
     }
     foreach (array('light', 'dark') as $scheme) {
         if (!isset($list[$scheme])) {
-            $list[$scheme] = array('scheme' => $scheme, 'css' => array(ROOTHTML . '3rdparty/bootstrap/css/' . mjThemeLegacyFile($area, $scheme)));
+            $list[$scheme] = array('scheme' => $scheme, 'bs' => 3, 'css' => array(ROOTHTML . '3rdparty/bootstrap/css/' . mjThemeLegacyFile($area, $scheme)));
         }
     }
     // the JSON goes into a template: no characters the template engine or HTML would parse

@@ -79,7 +79,7 @@
 							<h3 class="panel-title">
 								<i class="glyphicon glyphicon-search" style="margin-right: 10px;vertical-align: text-top;cursor: pointer;" onclick="$('#filter_modules').val('[#TITLE#]');filterSearch();$('#mdmGlobalSearchModal').modal('show');"></i> [#TITLE#] [#if TITLE == 'SDevices'#]<i class="glyphicon glyphicon-question-sign" style="font-size:12px;color:#ffffff;cursor:help;" title="<#LANG_CLASS_HINT_SDEVICES#>"></i>[#else#][#if TITLE == 'Computer' OR TITLE == 'systemStates' OR TITLE == 'OperationalModes' OR TITLE == 'Timer'#]<i class="glyphicon glyphicon-question-sign" style="font-size:12px;color:#ffffff;cursor:help;" title="<#LANG_CLASS_HINT_SYSTEM#>"></i>[#endif#][#endif#] 
 							</h3>
-							[#if DESCRIPTION != ''#]<div style="font-size: 1rem;padding-left: 30px;">[#DESCRIPTION#]</div>[#endif#]
+							[#if DESCRIPTION != ''#]<div style="font-size: 10px;padding-left: 30px;">[#DESCRIPTION#]</div>[#endif#]
 						</div>
 						<div class="col-lg-4 col-md-4 col-sm-5 col-xs-3 text-right" style="flex: none;width: auto;">
 							<div class="btn-group btn-group-xs">
@@ -104,13 +104,13 @@
 						<li style="padding: 5px;display: block;border: 0px;border-radius: 0px;border-bottom: 1px solid #ddd;">
 							<div class="row">
 								<div class="col-md-12">
-									<a href="?(panel:{action=classes}classes:{view_mode=edit_classes,instance=adm,tab=objects,id=<#RESULT.ID#>})&md=objects&view_mode=edit_objects&id=[#ID#]">[#TITLE#]</a> [#if DESCRIPTION != ''#]<span style="font-size: 1rem;color: gray;vertical-align: middle;">→ [#DESCRIPTION#]</span>[#endif#]
+									<a href="?(panel:{action=classes}classes:{view_mode=edit_classes,instance=adm,tab=objects,id=<#RESULT.ID#>})&md=objects&view_mode=edit_objects&id=[#ID#]">[#TITLE#]</a> [#if DESCRIPTION != ''#]<span style="font-size: 10px;color: gray;vertical-align: middle;">→ [#DESCRIPTION#]</span>[#endif#]
 									[#if KEY_DATA!=""#] → <i>[#KEY_DATA#]</i>[#endif#]
 									
 									[#if METHODS#]
 										<div style="padding-left: 10px">
 										[#begin METHODS#]
-											<p style="color: gray;font-size: 1.2rem;margin: 0px;">↳ <span class="label label-primary" style="margin-bottom: 5px;"><#LANG_METHODS#>: <a style="color: white;text-decoration: none;" href="?(panel:{action=classes}classes:{view_mode=edit_classes,instance=adm,tab=objects,id=<#RESULT.ID#>})&md=objects&view_mode=edit_objects&id=<#OBJECTS.ID#>&tab=methods&overwrite=1&method_id=[#ID#]">[#TITLE#]</a></span></p>
+											<p style="color: gray;font-size: 12px;margin: 0px;">↳ <span class="label label-primary" style="margin-bottom: 5px;"><#LANG_METHODS#>: <a style="color: white;text-decoration: none;" href="?(panel:{action=classes}classes:{view_mode=edit_classes,instance=adm,tab=objects,id=<#RESULT.ID#>})&md=objects&view_mode=edit_objects&id=<#OBJECTS.ID#>&tab=methods&overwrite=1&method_id=[#ID#]">[#TITLE#]</a></span></p>
 										[#end METHODS#]
 										</div>
 									[#endif METHODS#]
