@@ -84,7 +84,8 @@ class themeeditor extends module
                 $out['OK_MSG'] = htmlspecialchars($res['msg'] . ' [' . $res['dir'] . ']');
                 $newId = $res['id'];
                 $newArea = $res['area'];
-                $listed = getThemeFolders($newArea);
+                // re-scan: the list cached earlier in this request does not have the new folder yet
+                $listed = getThemeFolders($newArea, true);
                 $this->log('listed by getThemeFolders: ' . (isset($listed[$newId]) ? 'yes' : 'NO'));
                 if (!isset($listed[$newId])) {
                     $out['ERR_MSG'] = htmlspecialchars($this->lang('THEMEEDITOR_WARN_NOT_LISTED',

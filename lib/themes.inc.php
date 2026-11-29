@@ -7,10 +7,10 @@
  * Areas are separate: admin themes are chosen per browser (cookie), home themes by SETTINGS_THEME.
  */
 
-function getThemeFolders($area)
+function getThemeFolders($area, $refresh = false)
 {
     static $cache = array();
-    if (isset($cache[$area])) {
+    if (!$refresh && isset($cache[$area])) {
         return $cache[$area];
     }
     $originals = array(
