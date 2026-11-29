@@ -7,6 +7,19 @@
     const LATEST_MESSAGE_INTERVAL_ACTIVE = 10000;
     const LATEST_MESSAGE_INTERVAL_HIDDEN = 60000;
 
+    function setAdminTheme(id) {
+        if (typeof adminThemes === 'undefined' || !adminThemes[id]) {
+            return;
+        }
+        $('link#theme').attr('href', adminThemes[id].base);
+        var custom = $('link#theme_custom');
+        if (!custom.length) {
+            custom = $('<link rel="stylesheet" id="theme_custom" type="text/css">').insertAfter('link#theme');
+        }
+        custom.attr('href', adminThemes[id].custom);
+        $.cookie('theme', id, {expires: 180});
+    }
+
     function checkLatestMessage() {
         if (latestMessageInFlight) {
             return;

@@ -10,10 +10,14 @@
 <script type="text/javascript"  src="<#ROOTHTML#>3rdparty/jquery/jquery-3.3.1.min.js"></script>
 <script type="text/javascript"  src="<#ROOTHTML#>3rdparty/jquery/jquery-migrate-3.0.0.min.js"></script>
 
-[#if "<#SETTINGS_THEME#>"!="dark" || PANEL_THEME!="dark"#]
-<link rel="stylesheet" id="theme" href="<#ROOTHTML#>3rdparty/bootstrap/css/bootstrap.min.css" type="text/css">
+[#if THEME_BASE_CSS!=""#]
+<link rel="stylesheet" id="theme" href="[#THEME_BASE_CSS#]" type="text/css">
+[#if THEME_CUSTOM_CSS!=""#]
+<link rel="stylesheet" id="theme_custom" href="[#THEME_CUSTOM_CSS#]" type="text/css">
+[#endif#]
+<script type="text/javascript">var adminThemes = [#ADMIN_THEMES_JSON#];</script>
 [#else#]
-<link rel="stylesheet" id="theme" href="<#ROOTHTML#>3rdparty/bootstrap/css/bootstrap_dark_admin.css" type="text/css">
+<link rel="stylesheet" id="theme" href="<#ROOTHTML#>3rdparty/bootstrap/css/bootstrap.min.css" type="text/css">
 [#endif#]
 
 <script type="text/javascript" src="<#ROOTHTML#>3rdparty/bootstrap/js/bootstrap.min.js"></script>

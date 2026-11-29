@@ -50,7 +50,7 @@
 						<h4 class="modal-title" id="myModalLabel"><#LANG_NEWDASH_DMB_TITLE_MODAL#></h4>
 					</div>
 					<div class="modal-body">
-						<div class="alert" style="font-size: 8pt;background: radial-gradient(circle farthest-corner at 450px 10px, #146b19, #2e7d5b);color: white;padding: 5px;text-align: center;">
+						<div class="alert" style="font-size: 8pt;background: radial-gradient(circle farthest-corner at 450px 10px, #198f22, #86bea4);color: white;padding: 5px;text-align: center;">
 							<i class="glyphicon glyphicon-exclamation-sign" style="font-weight: normal;margin-right: 5px;"></i>
 							<#LANG_NEWDASH_DMB_TITLE_MODAL_HINT#> <a href="https://forum.majordomohome.com/viewtopic.php?f=6&t=7303#p124597" style="color: white" target="_blank"><#LANG_NEWDASH_DMB_TITLE_MODAL_HINT_FORUM#></a>
 						</div>
@@ -135,14 +135,66 @@
 						<li class="list-group-item">
 							<#LANG_THEME#>
 							<span class="badge" style="background:transparent;">
-								<div class="btn-group" data-toggle="buttons">
-									<label class="btn btn-sm btn-primary" style="padding: 0px 5px;font-size: 1.1rem;background: #474747;border: 0px;">
-										<input type="radio" onChange="if($(this).is(':checked')) $('link#theme').attr('href', '<#ROOTHTML#>3rdparty/bootstrap/css/bootstrap_dark_admin.css');$.cookie('theme', 'dark', {expires: 180});"> <#LANG_THEME_DARK#>
+								<div class="btn-group" data-toggle="buttons" id="adminThemeButtons">
+									<label class="btn btn-sm btn-primary" style="padding: 0px 5px;font-size: 1.1rem;background: #474747;color: #fff;border: 0px;">
+										<input type="radio" data-theme="dark" onChange="if($(this).is(':checked')) setAdminTheme('dark');"> <#LANG_THEME_DARK#>
 									</label>
-									<label class="btn btn-sm btn-default" style="padding: 0px 5px;font-size: 1.1rem;background: #939191;border: 0px;">
-										<input type="radio" onChange="if($(this).is(':checked')) $('link#theme').attr('href', '<#ROOTHTML#>3rdparty/bootstrap/css/bootstrap.min.css');$.cookie('theme', 'light', {expires: 180});"> <#LANG_THEME_LIGHT#>
+									<label class="btn btn-sm btn-default" style="padding: 0px 5px;font-size: 1.1rem;background: #939191;color: #222;border: 0px;">
+										<input type="radio" data-theme="light" onChange="if($(this).is(':checked')) setAdminTheme('light');"> <#LANG_THEME_LIGHT#>
 									</label>
 								</div>
+								<script type="text/javascript">
+									// extra theme folders (dark-<name>, light-<name>): the Dark/Light button opens a list of its variants
+									$(function () {
+										if (typeof adminThemes === 'undefined') {
+											return;
+										}
+										var current = '';
+										$.each(adminThemes, function (id, item) {
+											if (item.custom == $('link#theme_custom').attr('href')) {
+												current = id;
+											}
+										});
+										$.each(['dark', 'light'], function (n, scheme) {
+											var ids = $.map(adminThemes, function (item, id) {
+												return (id == scheme || id.indexOf(scheme + '-') === 0) ? id : null;
+											});
+											if (ids.length < 2) {
+												return;
+											}
+											ids.sort(function (a, b) {
+												return a == scheme ? -1 : (b == scheme ? 1 : (a < b ? -1 : 1));
+											});
+											var label = $('#adminThemeButtons input[data-theme="' + scheme + '"]').closest('label');
+											var toggle = $('<button type="button" class="btn btn-sm dropdown-toggle"></button>')
+												.attr('style', label.attr('style'))
+												.append($('<span>').text(label.text().trim()), ' <span class="caret"></span>');
+											var group = $('<div class="btn-group"></div>');
+											var menu = $('<ul class="dropdown-menu" style="left: auto; right: 0; min-width: 0; text-align: left; font-weight: normal;"></ul>');
+											$.each(ids, function (k, id) {
+												var a = $('<a href="#"></a>').text(id == scheme ? label.text().trim() : id.substr(scheme.length + 1));
+												a.on('click', function (e) {
+													e.preventDefault();
+													e.stopPropagation();
+													setAdminTheme(id);
+													menu.find('li').removeClass('active');
+													$(this).parent().addClass('active');
+													group.removeClass('open');
+												});
+												$('<li></li>').toggleClass('active', id == current).append(a).appendTo(menu);
+											});
+											// opened by hand: inside data-toggle="buttons" the Bootstrap plugins would treat it as a radio
+											toggle.on('click', function (e) {
+												e.stopPropagation();
+												group.toggleClass('open');
+											});
+											$(document).on('click', function () {
+												group.removeClass('open');
+											});
+											group.append(toggle, menu).replaceAll(label);
+										});
+									});
+								</script>
 							</span>
 						</li>
 					</ul>
@@ -304,7 +356,7 @@
 			</div>
 			<div class="panel-collapse collapse out" id="row_scriptBlockDiv">
 				<div class="panel-body">
-					<div class="alert" style="background: radial-gradient(circle farthest-corner at 450px 10px, #2f7f6a, #0b4f69);color: white;text-align: center;border: 0px;"><i class="glyphicon glyphicon-exclamation-sign" style="font-weight: normal;font-size: 13pt;vertical-align: sub;margin-right: 10px;"></i><#LANG_NEWDASH_SHOW_LAST_SCRIPTS#></div>
+					<div class="alert" style="background: radial-gradient(circle farthest-corner at 450px 10px, #a6e7bb, #0e6080);color: white;text-align: center;border: 0px;"><i class="glyphicon glyphicon-exclamation-sign" style="font-weight: normal;font-size: 13pt;vertical-align: sub;margin-right: 10px;"></i><#LANG_NEWDASH_SHOW_LAST_SCRIPTS#></div>
 					<ul class="list-group" id="scriptLast">
 						<center><img src="<#ROOTHTML#>img/ajax-loader.gif"/> <#LANG_NEWDASH_LOADING#></center>
 					</ul>
