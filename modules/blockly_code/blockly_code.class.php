@@ -152,7 +152,7 @@ class blockly_code extends module
         //Code editor settings
         $settings = array(
             'AUTOCLOSEQUOTES' => 1,
-            'WRAPLINES' => 0,
+            'WRAPLINES' => '',
             'SHOWERROR' => 0,
             'UPTOLINE' => 0,
             'THEME' => 'codemirror',
