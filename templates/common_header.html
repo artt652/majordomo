@@ -12,18 +12,30 @@
 
 [#if THEME_BASE_CSS!=""#]
 <link rel="stylesheet" id="theme" href="[#THEME_BASE_CSS#]" type="text/css">
+[#if THEME_COMPAT_CSS!=""#]
+<link rel="stylesheet" id="theme_compat" href="[#THEME_COMPAT_CSS#]" type="text/css">
+[#endif#]
 [#if THEME_CUSTOM_CSS!=""#]
 <link rel="stylesheet" id="theme_custom" href="[#THEME_CUSTOM_CSS#]" type="text/css">
 [#endif#]
-<script type="text/javascript">var adminThemes = [#ADMIN_THEMES_JSON#];</script>
+<script type="text/javascript">var adminThemes = [#ADMIN_THEMES_JSON#];[#if THEME_COLOR_MODE!=""#] document.documentElement.setAttribute('data-bs-theme', '[#THEME_COLOR_MODE#]');[#endif#]</script>
 [#else#]
 [#if HOME_THEME_BASE_CSS!=""#]
+[#if HOME_THEME_COLOR_MODE!=""#]<script type="text/javascript">document.documentElement.setAttribute('data-bs-theme', '[#HOME_THEME_COLOR_MODE#]');</script>[#endif#]
 [#else#]
 <link rel="stylesheet" id="theme" href="<#ROOTHTML#>3rdparty/bootstrap/css/bootstrap.min.css" type="text/css">
 [#endif#]
 [#endif#]
 
+[#if THEME_SCRIPTS!=""#]
+[#THEME_SCRIPTS#]
+[#else#]
+[#if HOME_THEME_SCRIPTS!=""#]
+[#HOME_THEME_SCRIPTS#]
+[#else#]
 <script type="text/javascript" src="<#ROOTHTML#>3rdparty/bootstrap/js/bootstrap.min.js"></script>
+[#endif#]
+[#endif#]
 
 <link rel="stylesheet" type="text/css" href="<#ROOTHTML#>3rdparty/bootstrap-datetimepicker/bootstrap-datetimepicker.min.css"/>
 <script type="text/javascript" src="<#ROOTHTML#>3rdparty/moment/moment.min.js"></script>

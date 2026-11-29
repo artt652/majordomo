@@ -125,7 +125,7 @@
 			<div id="searchbtnhide">
 				<ul class="nav navbar-nav navbar-right">
 					<li>
-						<a href="javascript://" data-toggle="modal" data-target="#mdmGlobalSearchModal" data-backdrop="static"><span style="border: 1px solid;border-radius: 4px;background: #f0ad4e;color: white;padding: 1rem 2rem;"><i class="glyphicon glyphicon-search"></i> <#LANG_SEARCH#></span></a>
+						<a href="javascript://" data-toggle="modal" data-target="#mdmGlobalSearchModal" data-backdrop="static"><span style="border: 1px solid;border-radius: 4px;background: #f0ad4e;color: white;padding: 10px 20px;"><i class="glyphicon glyphicon-search"></i> <#LANG_SEARCH#></span></a>
 					</li>
 				</ul>
 			</div>
@@ -191,7 +191,7 @@
 				<div style="color: gray;font-style: italic;"><i style="font-size: 7pt;" class="glyphicon glyphicon-usd"></i>: <#LANG_NEWDASH_CONSOLE_WAIT_COMMAND#></div>
 			</div>
 			<div id="console_output_hintResize" style="display: none;text-align: right;">
-				<span style="vertical-align: sub;color: gray;font-size: 1rem;"><#LANG_NEWDASH_CONSOLE_SIZE_HINT#></span> <img style="width: 40px;" src="<#ROOTHTML#>img/arrow_hint.png">
+				<span style="vertical-align: sub;color: gray;font-size: 10px;"><#LANG_NEWDASH_CONSOLE_SIZE_HINT#></span> <img style="width: 40px;" src="<#ROOTHTML#>img/arrow_hint.png">
 			</div>
 		</div>
 		
@@ -243,7 +243,7 @@
 					<div class="col-xs-12 col-sm-12 col-md-12" id="problemLinkToConnect" style="display:none;padding-left: 0px;padding-right: 0px;">
 						<div class="alert alert-danger" style="box-shadow: 0px 8px 0px 0px rgb(168 10 10);background-image: url(<#ROOTHTML#>img/icons/highAlertIcon.gif);background-repeat: no-repeat;background-size: contain;background-position: right center;">
 							<b><#LANG_NEWDASH_CONNECT_CONNECT_ERROR_1#></b>
-							<p style="font-size: 1rem;"><#LANG_NEWDASH_CONNECT_CONNECT_ERROR_2#></p>
+							<p style="font-size: 10px;"><#LANG_NEWDASH_CONNECT_CONNECT_ERROR_2#></p>
 						</div>
 					</div>
 
@@ -409,25 +409,30 @@ $(document).ready(function() {
 	} */
 	
 	
-	if ($(window).scrollTop() > 200 && (document.documentElement.scrollHeight - window.innerHeight) >= 200) {
-		$("body").css('padding-top', $("nav").outerHeight(true) + 'px');
-		$("nav").addClass("navbar-fixed-top");
-		$("nav").attr('style', 'box-shadow: 0px 1px 10px rgb(0 0 0 / 25%);z-index: 999;border-radius: 4px;border-bottom: 2px solid #4792d1;');
-	}
-		
-	$(window).on("scroll", function(e) {
-		if ($(window).scrollTop() > 200 && (document.documentElement.scrollHeight - window.innerHeight) >= 200) {
-			if (!$("nav").hasClass("navbar-fixed-top")) $("body").css('padding-top', $("nav").outerHeight(true) + 'px');
-			$("nav").addClass("navbar-fixed-top");
-			$("nav").attr('style', 'box-shadow: 0px 1px 10px rgb(0 0 0 / 25%);z-index: 999;border-radius: 4px;border-bottom: 2px solid #4792d1;');
-		} else {
-			var navPadding = parseInt($("body").css('padding-top')) || 0;
-			$("nav").removeClass("navbar-fixed-top");
-			$("nav").removeAttr('style');
-			$("body").css('padding-top', '0px');
-			if (navPadding) window.scrollBy(0, $("nav").outerHeight(true) - navPadding);
+	// header stays at the top: hides while scrolling down, comes back when scrolling up
+	var navScrollTop = $(window).scrollTop();
+	$("nav").addClass("navbar-sticky");
+	function updateNavbar() {
+		var nav = $("nav");
+		var top = $(window).scrollTop();
+		nav.toggleClass("navbar-pinned", top > 10);
+		if (top <= 10) {
+			nav.removeClass("navbar-unpinned");
+			navScrollTop = top;
+			return;
 		}
-		
+		if (Math.abs(top - navScrollTop) < 5) {
+			return;
+		}
+		var down = top > navScrollTop;
+		navScrollTop = top;
+		// the expanded mobile menu is closed by its own scroll handler first
+		nav.toggleClass("navbar-unpinned", down && !$("#responsive-menu").is(".in, .show"));
+	}
+	updateNavbar();
+	$(window).on("scroll", function(e) {
+		updateNavbar();
+
 		//if(window.pageYOffset < 500) {
 		//	$('#partLoadContent').css('margin-top', ''+(window.pageYOffset*1)+'px');
 		//}

@@ -122,6 +122,8 @@ class commands extends module
         if ($this->single_rec) {
             $out['SINGLE_REC'] = 1;
         }
+        // resolved home theme scheme for the PDA menu / search templates (dark markup)
+        $out['HOME_SCHEME'] = defined('HOME_SCHEME') ? HOME_SCHEME : ((defined('SETTINGS_THEME') && SETTINGS_THEME == 'dark') ? 'dark' : 'light');
         $this->data = $out;
         startMeasure('menu_template');
         if ($this->action == '') {

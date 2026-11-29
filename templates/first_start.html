@@ -55,7 +55,7 @@ body, html {
 }
 </style>
 
-<div class="full-size[#if "<#SETTINGS_THEME#>"=="dark"#] theme-dark[#endif#]">
+<div class="full-size[#if HOME_THEME_SCHEME=="dark"#] theme-dark[#endif#]">
 	<div class="col-md-6 col-md-offset-3" style="padding-left: 30px;">
 		<div align="left" style="max-width:500px;padding-top:150px">
 			<h1>Hello, world! :)</h1>
@@ -84,8 +84,8 @@ body, html {
 					
 				<div>
 				<#LANG_COLOR_THEME#>:
-				<input type="radio" name="theme" value="dark"[#if "<#SETTINGS_THEME#>"!="light"#] checked[#endif#]> <#LANG_THEME_DARK#>
-				<input type="radio" name="theme" value="light"[#if "<#SETTINGS_THEME#>"=="light"#] checked[#endif#]> <#LANG_THEME_LIGHT#>
+				<input type="radio" name="theme" value="dark"[#if HOME_THEME_SCHEME!="light"#] checked[#endif#]> <#LANG_THEME_DARK#>
+				<input type="radio" name="theme" value="light"[#if HOME_THEME_SCHEME=="light"#] checked[#endif#]> <#LANG_THEME_LIGHT#>
 
 					</div>
 				<br>

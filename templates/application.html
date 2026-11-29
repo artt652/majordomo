@@ -8,16 +8,17 @@
     <link href="<#ROOTHTML#>css/stl_<#SETTINGS_THEME#>.css" rel="stylesheet" type="text/css"/>
 	--->
     [#if ACTION!=""#]
-    <link type="text/css" rel="stylesheet" href="<#ROOTHTML#>css/ui-[#if "<#SETTINGS_THEME#>"=="dark"#]dark[#else#]light[#endif#]ness/jquery-ui-1.9.1.custom.css"/>
+    <link type="text/css" rel="stylesheet" href="<#ROOTHTML#>css/ui-[#if HOME_THEME_SCHEME=="dark"#]dark[#else#]light[#endif#]ness/jquery-ui-1.9.1.custom.css"/>
     [#endif#]
     [#if HOME_THEME_BASE_CSS!=""#]
     <link rel="stylesheet" id="home_theme" href="[#HOME_THEME_BASE_CSS#]" type="text/css">
+    [#if HOME_THEME_COMPAT_CSS!=""#]<link rel="stylesheet" id="home_theme_compat" href="[#HOME_THEME_COMPAT_CSS#]" type="text/css">[#endif#]
     [#if HOME_THEME_CUSTOM_CSS!=""#]
     <link rel="stylesheet" id="home_theme_custom" href="[#HOME_THEME_CUSTOM_CSS#]" type="text/css">
     [#endif#]
     <script type="text/javascript">var homeThemes = [#HOME_THEMES_JSON#];</script>
     [#else#]
-    <link rel="stylesheet" href="<#ROOTHTML#>3rdparty/bootstrap/css/bootstrap[#if "<#SETTINGS_THEME#>"=="dark"#]_dark[#endif#].min.css" type="text/css">
+    <link rel="stylesheet" href="<#ROOTHTML#>3rdparty/bootstrap/css/bootstrap[#if HOME_THEME_SCHEME=="dark"#]_dark[#endif#].min.css" type="text/css">
     [#endif#]
     <script language="javascript" type="text/javascript" src="<#ROOTHTML#>js/jquery-ui-1.9.1.custom.min.js"></script>
 

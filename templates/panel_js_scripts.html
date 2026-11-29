@@ -11,13 +11,22 @@
         if (typeof adminThemes === 'undefined' || !adminThemes[id]) {
             return;
         }
-        $('link#theme').attr('href', adminThemes[id].base);
+        var theme = adminThemes[id];
+        $.cookie('theme', id, {expires: 180});
+        // another Bootstrap generation needs its own scripts: reload the page
+        if ((theme.compat || '') != ($('link#theme_compat').attr('href') || '')) {
+            window.location.reload();
+            return;
+        }
+        $('link#theme').attr('href', theme.base);
         var custom = $('link#theme_custom');
         if (!custom.length) {
-            custom = $('<link rel="stylesheet" id="theme_custom" type="text/css">').insertAfter('link#theme');
+            custom = $('<link rel="stylesheet" id="theme_custom" type="text/css">').insertAfter($('link#theme_compat').length ? 'link#theme_compat' : 'link#theme');
         }
-        custom.attr('href', adminThemes[id].custom);
-        $.cookie('theme', id, {expires: 180});
+        custom.attr('href', theme.custom);
+        if (theme.bs >= 5) {
+            document.documentElement.setAttribute('data-bs-theme', theme.scheme);
+        }
     }
 
     function checkLatestMessage() {
@@ -114,7 +123,7 @@
             navMenuScrollBase = $(window).scrollTop();
         });
         $(window).on('scroll', function() {
-            if ($('#responsive-menu').hasClass('in') && $('nav').hasClass('navbar-fixed-top')
+            if ($('#responsive-menu').hasClass('in') && $('nav').hasClass('navbar-pinned')
                 && Math.abs($(window).scrollTop() - navMenuScrollBase) > 50) {
                 $('#responsive-menu').collapse('hide');
             }

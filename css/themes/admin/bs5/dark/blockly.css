@@ -1,0 +1,100 @@
+/* MajorDoMo admin dark theme: Blockly editor (3rdparty/googleblockly/index.php).
+   Workspace colours are the component styles of Blockly.Themes.Dark (core/theme/dark.js, Blockly 3.20191014.0);
+   the bundled Blockly 2.20190722 has no component styles, so they are applied here.
+   Blockly injects its own CSS after this file, hence the extra "body" in selectors. */
+
+html,
+body {
+	background-color: #1e1e1e !important;
+}
+
+body .blocklySvg {
+	background-color: #1e1e1e;
+}
+
+body .blocklyMainBackground {
+	fill: #1e1e1e;
+	stroke: #333;
+}
+
+/* toolbox */
+body .blocklyToolboxDiv {
+	color: #fff;
+	background-color: #333;
+}
+
+body .blocklyTreeRow:not(.blocklyTreeSelected):hover {
+	background-color: #444;
+}
+
+body .blocklyTreeSeparator {
+	border-bottom-color: #555;
+}
+
+/* flyout */
+body .blocklyFlyoutBackground {
+	fill: #252526;
+	fill-opacity: 1;
+}
+
+body .blocklyFlyoutLabelText {
+	fill: #ccc;
+}
+
+/* scrollbars */
+body .blocklyScrollbarHandle,
+body .blocklyFlyout .blocklyScrollbarHandle {
+	fill: #797979;
+	fill-opacity: .4;
+}
+
+body .blocklyScrollbarBackground:hover + .blocklyScrollbarHandle,
+body .blocklyScrollbarHandle:hover,
+body .blocklyFlyout .blocklyScrollbarBackground:hover + .blocklyScrollbarHandle,
+body .blocklyFlyout .blocklyScrollbarHandle:hover {
+	fill-opacity: .6;
+}
+
+/* not covered by Blockly.Themes.Dark: menus, tooltips, mutator, zoom and trash icons */
+body .blocklyWidgetDiv .goog-menu {
+	background: #2b2b2b;
+	border-color: #444;
+}
+
+body .blocklyWidgetDiv .goog-menuitem,
+body .blocklyWidgetDiv .goog-menuitem-content {
+	color: #e0e0e0;
+}
+
+body .blocklyWidgetDiv .goog-menuitem-highlight,
+body .blocklyWidgetDiv .goog-menuitem-hover {
+	background-color: #3a6ea5;
+	border-color: #3a6ea5;
+}
+
+body .blocklyWidgetDiv .goog-option-selected .goog-menuitem-checkbox,
+body .blocklyWidgetDiv .goog-option-selected .goog-menuitem-icon {
+	filter: invert(1);
+}
+
+body .blocklyWidgetDiv .goog-menuitem-disabled .goog-menuitem-content {
+	color: #777 !important;
+}
+
+body .blocklyTooltipDiv {
+	color: #e0e0e0;
+	background-color: #2b2b2b;
+	border-color: #444;
+}
+
+body .blocklyMutatorBackground {
+	fill: #252526;
+	stroke: #444;
+}
+
+body .blocklyZoom > image,
+body .blocklyZoom > svg > image,
+body .blocklyTrash > image,
+body .blocklyTrash > svg > image {
+	filter: invert(1);
+}

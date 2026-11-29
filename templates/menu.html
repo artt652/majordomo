@@ -5,14 +5,15 @@
  <title><#LANG_CONTROL_MENU#></title>
 
  [#inc common_header.html#]
- <link type="text/css" rel="stylesheet" href="<#ROOTHTML#>css/ui-[#if "<#SETTINGS_THEME#>"=="dark"#]dark[#else#]light[#endif#]ness/jquery-ui-1.9.1.custom.css"/>
+ <link type="text/css" rel="stylesheet" href="<#ROOTHTML#>css/ui-[#if HOME_THEME_SCHEME=="dark"#]dark[#else#]light[#endif#]ness/jquery-ui-1.9.1.custom.css"/>
  [#if HOME_THEME_BASE_CSS!=""#]
  <link rel="stylesheet" id="home_theme" href="[#HOME_THEME_BASE_CSS#]" type="text/css">
+ [#if HOME_THEME_COMPAT_CSS!=""#]<link rel="stylesheet" id="home_theme_compat" href="[#HOME_THEME_COMPAT_CSS#]" type="text/css">[#endif#]
  [#if HOME_THEME_CUSTOM_CSS!=""#]
  <link rel="stylesheet" id="home_theme_custom" href="[#HOME_THEME_CUSTOM_CSS#]" type="text/css">
  [#endif#]
  [#else#]
- <link rel="stylesheet" href="<#ROOTHTML#>3rdparty/bootstrap/css/bootstrap[#if "<#SETTINGS_THEME#>"=="dark"#]_dark[#endif#].min.css" type="text/css">
+ <link rel="stylesheet" href="<#ROOTHTML#>3rdparty/bootstrap/css/bootstrap[#if HOME_THEME_SCHEME=="dark"#]_dark[#endif#].min.css" type="text/css">
  [#endif#]
  <script language="javascript" type="text/javascript" src="<#ROOTHTML#>js/jquery-ui-1.9.1.custom.min.js"></script>
 
@@ -30,8 +31,8 @@
  .ui-field-contain {border-bottom:none}
 </style>
 [#endif#]
-<body[#if FROM_SCENE="1"#] style="background:none transparent;"[#endif#][#if "<#SETTINGS_THEME#>"=="dark"#] style="background-color:#252525"[#endif#]>
-<div data-role="page" id="mainPage" [#if "<#SETTINGS_THEME#>"=="dark"#] data-theme="b"[#endif#][#if FROM_SCENE="1"#] style="background:none transparent;"[#endif#]>
+<body[#if FROM_SCENE="1"#] style="background:none transparent;"[#endif#][#if HOME_THEME_SCHEME=="dark"#] style="background-color:#252525"[#endif#]>
+<div data-role="page" id="mainPage" [#if HOME_THEME_SCHEME=="dark"#] data-theme="b"[#endif#][#if FROM_SCENE="1"#] style="background:none transparent;"[#endif#]>
         [#module name="commands" action="" pda="1"#]
 </div>
 

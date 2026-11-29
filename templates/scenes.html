@@ -5,14 +5,15 @@
 [#inc common_header.html#]
 <link href="<#ROOTHTML#>css/stl.css" rel="stylesheet" type="text/css"/>
 <link href="<#ROOTHTML#>css/stl_[#if HOME_THEME_SCHEME!=""#][#HOME_THEME_SCHEME#][#else#]<#SETTINGS_THEME#>[#endif#].css" rel="stylesheet" type="text/css"/>
-<link type="text/css" rel="stylesheet" href="<#ROOTHTML#>css/ui-[#if "<#SETTINGS_THEME#>"=="dark"#]dark[#else#]light[#endif#]ness/jquery-ui-1.9.1.custom.css"/>
+<link type="text/css" rel="stylesheet" href="<#ROOTHTML#>css/ui-[#if HOME_THEME_SCHEME=="dark"#]dark[#else#]light[#endif#]ness/jquery-ui-1.9.1.custom.css"/>
 [#if HOME_THEME_BASE_CSS!=""#]
 <link rel="stylesheet" id="home_theme" href="[#HOME_THEME_BASE_CSS#]" type="text/css">
+[#if HOME_THEME_COMPAT_CSS!=""#]<link rel="stylesheet" id="home_theme_compat" href="[#HOME_THEME_COMPAT_CSS#]" type="text/css">[#endif#]
 [#if HOME_THEME_CUSTOM_CSS!=""#]
 <link rel="stylesheet" id="home_theme_custom" href="[#HOME_THEME_CUSTOM_CSS#]" type="text/css">
 [#endif#]
 [#else#]
-<link rel="stylesheet" href="<#ROOTHTML#>3rdparty/bootstrap/css/bootstrap[#if "<#SETTINGS_THEME#>"=="dark"#]_dark[#endif#].min.css" type="text/css">
+<link rel="stylesheet" href="<#ROOTHTML#>3rdparty/bootstrap/css/bootstrap[#if HOME_THEME_SCHEME=="dark"#]_dark[#endif#].min.css" type="text/css">
 [#endif#]
 <script language="javascript" type="text/javascript" src="<#ROOTHTML#>js/jquery-ui-1.9.1.custom.min.js"></script>
 <link rel="stylesheet" href="<#ROOTHTML#>3rdparty/jquerymobile/jquery.mobile-1.4.5.min.css" />
@@ -20,7 +21,7 @@
 
 [#inc websockets.html#]
 </head>
-<!--#[#if "<#SETTINGS_THEME#>"=="dark"#] bgcolor="black"[#else#] bgcolor="white"[#endif#]#-->
+<!--#[#if HOME_THEME_SCHEME=="dark"#] bgcolor="black"[#else#] bgcolor="white"[#endif#]#-->
 <style>
 #body_background {
 position: absolute;
@@ -75,7 +76,7 @@ position: absolute;
 
 $(document).ready(function() {
  if (!inIframe()) {
-  $("body").css('background-color', '[#if "<#SETTINGS_THEME#>"=="dark"#]black[#else#]white[#endif#]');
+  $("body").css('background-color', '[#if HOME_THEME_SCHEME=="dark"#]black[#else#]white[#endif#]');
  }
 });
 </script>

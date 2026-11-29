@@ -155,7 +155,7 @@ $(window).load(function() {
 								</div>
 							[#endif SETTINGS_CODEEDITOR_TURNONSETTINGS#]
 							
-							<div id="autosave_code_in_time_div" style="color: gray;font-style: italic;font-size: 1rem;display:none;margin-left: 5px;margin-bottom: 4px;">
+							<div id="autosave_code_in_time_div" style="color: gray;font-style: italic;font-size: 10px;display:none;margin-left: 5px;margin-bottom: 4px;">
 								<i class="glyphicon glyphicon-floppy-saved" style="vertical-align: top;"></i> <#LANG_CODEEDITOR_AUTOSAVE_CODE#> <span id="autosave_code_in_time"></span>. <#LANG_CODEEDITOR_AUTOSAVE_CODE_HELP#>
 							</div>
 							<textarea name="code_online" id="code_online" rows=12 cols=100 class="form-control">[#CODE_ONLINE#]</textarea>
@@ -201,7 +201,7 @@ $(window).load(function() {
 								</div>
 							[#endif SETTINGS_CODEEDITOR_TURNONSETTINGS#]
 							
-							<div id="autosave_code_in_time_div" style="color: gray;font-style: italic;font-size: 1rem;display:none;margin-left: 5px;margin-bottom: 4px;">
+							<div id="autosave_code_in_time_div" style="color: gray;font-style: italic;font-size: 10px;display:none;margin-left: 5px;margin-bottom: 4px;">
 								<i class="glyphicon glyphicon-floppy-saved" style="vertical-align: top;"></i> <#LANG_CODEEDITOR_AUTOSAVE_CODE#> <span id="autosave_code_in_time"></span>. <#LANG_CODEEDITOR_AUTOSAVE_CODE_HELP#>
 							</div>
 							<textarea name="code_offline" id="code_offline" rows=12 cols=100 class="form-control">[#CODE_OFFLINE#]</textarea>
@@ -216,21 +216,21 @@ $(window).load(function() {
 				<label class="col-lg-2 col-md-4" style="max-width: 240px;float: left;padding: 5px 10px 0px 0px;text-align: right;"><#LANG_ONLINE_CHECK_INTERVAL#>: </label>
 				<div class="col-lg-10 col-md-8">
 					<input type="number" name="online_interval" class="form-control [#if ERR_ONLINE_INTERVAL#]alert-danger[#endif#]"  value="[#ONLINE_INTERVAL#]" size="10">
-					<p style="color: gray;font-size: 1rem;"><#LANG_SECONDS#> <#LANG_0_TO_USE_DEFAULT#></p>
+					<p style="color: gray;font-size: 10px;"><#LANG_SECONDS#> <#LANG_0_TO_USE_DEFAULT#></p>
 				</div>
 			</div>
 			<div class="form-group " style="margin-right: 0px;margin-left: 0px;">
 				<label class="col-lg-2 col-md-4" style="max-width: 240px;float: left;padding: 5px 10px 0px 0px;text-align: right;"><#LANG_OFFLINE_CHECK_INTERVAL#>: </label>
 				<div class="col-lg-10 col-md-8">
 					<input type="text" name="offline_interval" class="form-control [#if ERR_OFFLINE_INTERVAL#]alert-danger[#endif#]" value="[#OFFLINE_INTERVAL#]" size="10" class="span1">
-					<p style="color: gray;font-size: 1rem;"><#LANG_SECONDS#> <#LANG_0_TO_USE_ONLINE_INTERVAL#></p>
+					<p style="color: gray;font-size: 10px;"><#LANG_SECONDS#> <#LANG_0_TO_USE_ONLINE_INTERVAL#></p>
 				</div>
 			</div>
 			<div class="form-group " style="margin-right: 0px;margin-left: 0px;">
 				<label class="col-lg-2 col-md-4" style="max-width: 240px;float: left;padding: 5px 10px 0px 0px;text-align: right;"><#LANG_COUNTER_REQUIRED#>: </label>
 				<div class="col-lg-10 col-md-8">
 					<input type="text" name="counter_required" class="form-control" value="[#COUNTER_REQUIRED#]" size="10" class="span1">
-					<p style="color: gray;font-size: 1rem;"><#LANG_ONLY_FOR_SWITCHING_OO#> <#LANG_COUNTER_REQUIRED_COMMENT#> <#LANG_INTERVAL_20_SEC#></p>
+					<p style="color: gray;font-size: 10px;"><#LANG_ONLY_FOR_SWITCHING_OO#> <#LANG_COUNTER_REQUIRED_COMMENT#> <#LANG_INTERVAL_20_SEC#></p>
 				</div>
 			</div>
 			[#if LOG!=''#]

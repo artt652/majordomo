@@ -136,10 +136,10 @@
 							<#LANG_THEME#>
 							<span class="badge" style="background:transparent;">
 								<div class="btn-group" data-toggle="buttons" id="adminThemeButtons">
-									<label class="btn btn-sm btn-primary" style="padding: 0px 5px;font-size: 1.1rem;background: #474747;color: #fff;border: 0px;">
+									<label class="btn btn-sm btn-primary" style="padding: 0px 5px;font-size: 11px;background: #474747;color: #fff;border: 0px;">
 										<input type="radio" data-theme="dark" onChange="if($(this).is(':checked')) setAdminTheme('dark');"> <#LANG_THEME_DARK#>
 									</label>
-									<label class="btn btn-sm btn-default" style="padding: 0px 5px;font-size: 1.1rem;background: #939191;color: #222;border: 0px;">
+									<label class="btn btn-sm btn-default" style="padding: 0px 5px;font-size: 11px;background: #939191;color: #222;border: 0px;">
 										<input type="radio" data-theme="light" onChange="if($(this).is(':checked')) setAdminTheme('light');"> <#LANG_THEME_LIGHT#>
 									</label>
 								</div>
@@ -155,15 +155,26 @@
 												current = id;
 											}
 										});
+										// bs5-dark-navy -> "Bootstrap 5: navy", dark-navy -> "navy"
+										var themeName = function (id, scheme) {
+											var m = id.match(/^bs(\d+)-(.*)$/), name = m ? m[2] : id;
+											name = name == scheme ? '' : name.substr(scheme.length + 1);
+											return m ? 'Bootstrap ' + m[1] + (name ? ': ' + name : '') : name;
+										};
 										$.each(['dark', 'light'], function (n, scheme) {
 											var ids = $.map(adminThemes, function (item, id) {
-												return (id == scheme || id.indexOf(scheme + '-') === 0) ? id : null;
+												var itemScheme = item.scheme || (id.indexOf('dark') === 0 ? 'dark' : 'light');
+												return itemScheme == scheme ? id : null;
 											});
 											if (ids.length < 2) {
 												return;
 											}
 											ids.sort(function (a, b) {
-												return a == scheme ? -1 : (b == scheme ? 1 : (a < b ? -1 : 1));
+												var ba = adminThemes[a].bs || 3, bb = adminThemes[b].bs || 3;
+												if (a == scheme || b == scheme) {
+													return a == scheme ? -1 : 1;
+												}
+												return ba != bb ? ba - bb : (a < b ? -1 : 1);
 											});
 											var label = $('#adminThemeButtons input[data-theme="' + scheme + '"]').closest('label');
 											var toggle = $('<button type="button" class="btn btn-sm dropdown-toggle"></button>')
@@ -172,7 +183,7 @@
 											var group = $('<div class="btn-group"></div>');
 											var menu = $('<ul class="dropdown-menu" style="left: auto; right: 0; min-width: 0; text-align: left; font-weight: normal;"></ul>');
 											$.each(ids, function (k, id) {
-												var a = $('<a href="#"></a>').text(id == scheme ? label.text().trim() : id.substr(scheme.length + 1));
+												var a = $('<a href="#"></a>').text(id == scheme ? label.text().trim() : themeName(id, scheme));
 												a.on('click', function (e) {
 													e.preventDefault();
 													e.stopPropagation();

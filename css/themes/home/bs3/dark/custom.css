@@ -3605,3 +3605,15 @@ select option {
 .thermostat .status_disabled {
 	color: #a0a0a0;
 }
+
+/* Browser autofill (saved logins): keep the dark field instead of the light autofill background */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+	-webkit-text-fill-color: #ffffff;
+	-webkit-box-shadow: 0 0 0 1000px #464545 inset;
+	box-shadow: 0 0 0 1000px #464545 inset;
+	caret-color: #ffffff;
+}

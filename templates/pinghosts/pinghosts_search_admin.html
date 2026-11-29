@@ -35,16 +35,16 @@
 			<ul class="list-group" id="">
 				[#begin RESULT#]
 				<li class="list-group-item status_[#STATUS#]" >
-					[#if STATUS="1"#]<i onmouseout="$('#statusUpdate_[#ID#]').hide();$('#statusUpdateTitle_[#ID#]').show();" onmouseover="$('#statusUpdate_[#ID#]').show();$('#statusUpdateTitle_[#ID#]').hide();" class="glyphicon glyphicon glyphicon-ok-sign text-success" style="font-size: 2rem;margin-right: 10px;vertical-align: sub;"></i>[#endif#]
-					[#if STATUS="2"#]<i onmouseout="$('#statusUpdate_[#ID#]').hide();$('#statusUpdateTitle_[#ID#]').show();" onmouseover="$('#statusUpdate_[#ID#]').show();$('#statusUpdateTitle_[#ID#]').hide();" class="glyphicon glyphicon-remove-circle text-danger" style="font-size: 2rem;margin-right: 10px;vertical-align: sub;"></i>[#endif#]
-					[#if STATUS="0"#]<i onmouseout="$('#statusUpdate_[#ID#]').hide();$('#statusUpdateTitle_[#ID#]').show();" onmouseover="$('#statusUpdate_[#ID#]').show();$('#statusUpdateTitle_[#ID#]').hide();" class="glyphicon glyphicon-refresh  text-primary" style="font-size: 2rem;margin-right: 10px;vertical-align: sub;"></i>[#endif#]
+					[#if STATUS="1"#]<i onmouseout="$('#statusUpdate_[#ID#]').hide();$('#statusUpdateTitle_[#ID#]').show();" onmouseover="$('#statusUpdate_[#ID#]').show();$('#statusUpdateTitle_[#ID#]').hide();" class="glyphicon glyphicon glyphicon-ok-sign text-success" style="font-size: 20px;margin-right: 10px;vertical-align: sub;"></i>[#endif#]
+					[#if STATUS="2"#]<i onmouseout="$('#statusUpdate_[#ID#]').hide();$('#statusUpdateTitle_[#ID#]').show();" onmouseover="$('#statusUpdate_[#ID#]').show();$('#statusUpdateTitle_[#ID#]').hide();" class="glyphicon glyphicon-remove-circle text-danger" style="font-size: 20px;margin-right: 10px;vertical-align: sub;"></i>[#endif#]
+					[#if STATUS="0"#]<i onmouseout="$('#statusUpdate_[#ID#]').hide();$('#statusUpdateTitle_[#ID#]').show();" onmouseover="$('#statusUpdate_[#ID#]').show();$('#statusUpdateTitle_[#ID#]').hide();" class="glyphicon glyphicon-refresh  text-primary" style="font-size: 20px;margin-right: 10px;vertical-align: sub;"></i>[#endif#]
 					
 					
 					[#if TITLE!=""#]<b>[#TITLE#]</b>[#endif#]
 					<span id="statusUpdateTitle_[#ID#]">
-						<i style="margin: 0px;color: gray;font-size: 1.2rem;">[#HOSTNAME#]</i>
+						<i style="margin: 0px;color: gray;font-size: 12px;">[#HOSTNAME#]</i>
 					</span>
-					<i id="statusUpdate_[#ID#]" style="margin: 0px;color: gray;font-size: 1.2rem;display:none;"><#LANG_LAST_CHECK#>: [#CHECK_LATEST#], <#LANG_NEXT_CHECK#>: [#CHECK_NEXT#]</i>
+					<i id="statusUpdate_[#ID#]" style="margin: 0px;color: gray;font-size: 12px;display:none;"><#LANG_LAST_CHECK#>: [#CHECK_LATEST#], <#LANG_NEXT_CHECK#>: [#CHECK_NEXT#]</i>
 					
 					
 					<span class="badge" id="btnAction" style="background: transparent;margin-top: -4px;">
