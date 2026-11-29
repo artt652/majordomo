@@ -1,0 +1,108 @@
+[#if ERR_MSG!=""#]<div class="alert alert-danger">[#ERR_MSG#]</div>[#endif#]
+[#if OK_MSG!=""#]<div class="alert alert-success">[#OK_MSG#]
+	[#if NEW_THEME!=""#][#if NEW_AREA="admin"#]
+	<button type="button" class="btn btn-default btn-sm" style="margin-left:10px;" onclick="setAdminTheme('[#NEW_THEME#]');"><#LANG_THEMEEDITOR_SWITCH#></button>
+	[#else#]
+	<div style="margin-top:6px;"><#LANG_THEMEEDITOR_HOME_HINT#></div>
+	[#endif#][#endif#]
+</div>[#endif#]
+
+<style>
+	#te-wrap { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+	#te-controls { width: 320px; flex: 0 0 320px; }
+	#te-controls .form-group { margin-bottom: 10px; }
+	#te-controls label { font-weight: bold; font-size: 12px; margin-bottom: 2px; }
+	#te-controls input[type="color"] { width: 46px; height: 30px; padding: 2px; vertical-align: middle; }
+	#te-controls .te-tok { display: flex; align-items: center; justify-content: space-between; }
+	#te-preview-wrap { flex: 1; min-width: 320px; }
+	#te-preview { width: 100%; height: 640px; border: 1px solid var(--bs-border-color, #ccc); border-radius: 6px; background: var(--bs-body-bg, #fff); }
+	#te-css { width: 100%; height: 150px; font-family: Consolas, monospace; font-size: 11px; margin-top: 10px; }
+</style>
+
+<h3 style="margin-top:0;"><#LANG_THEMEEDITOR_TITLE#></h3>
+<p class="text-muted" style="margin-bottom:14px;"><#LANG_THEMEEDITOR_HINT#></p>
+
+<div id="te-wrap">
+	<div id="te-controls">
+		<div class="form-group">
+			<label><#LANG_THEMEEDITOR_AREA#></label>
+			<select id="te-area" class="form-control">
+				<option value="admin"><#LANG_THEMEEDITOR_AREA_ADMIN#></option>
+				<option value="home"><#LANG_THEMEEDITOR_AREA_HOME#></option>
+			</select>
+		</div>
+		<div class="form-group">
+			<label><#LANG_THEMEEDITOR_SCHEME#></label>
+			<select id="te-scheme" class="form-control">
+				<option value="light"><#LANG_THEMEEDITOR_SCHEME_LIGHT#></option>
+				<option value="dark"><#LANG_THEMEEDITOR_SCHEME_DARK#></option>
+			</select>
+		</div>
+		<div class="form-group">
+			<label><#LANG_THEMEEDITOR_BASE#></label>
+			<select id="te-base" class="form-control"></select>
+		</div>
+
+		<hr style="margin:12px 0;">
+
+		<div class="form-group te-tok">
+			<label><#LANG_THEMEEDITOR_TK_ACCENT#></label>
+			<input type="color" id="tk-accent" name="tk_accent" form="te-form" value="#4792d1">
+		</div>
+		<div class="form-group te-tok">
+			<label><#LANG_THEMEEDITOR_TK_BG1#></label>
+			<input type="color" id="tk-bg1" name="tk_bg1" form="te-form" value="#ffffff">
+		</div>
+		<div class="form-group te-tok">
+			<label><#LANG_THEMEEDITOR_TK_BG2#></label>
+			<input type="color" id="tk-bg2" name="tk_bg2" form="te-form" value="#f8f9fa">
+		</div>
+		<div class="form-group te-tok">
+			<label><#LANG_THEMEEDITOR_TK_TEXT#></label>
+			<input type="color" id="tk-text" name="tk_text" form="te-form" value="#212529">
+		</div>
+		<div class="form-group te-tok">
+			<label><#LANG_THEMEEDITOR_TK_BORDER#></label>
+			<input type="color" id="tk-border" name="tk_border" form="te-form" value="#dee2e6">
+		</div>
+		<div class="form-group">
+			<div class="te-tok"><label><#LANG_THEMEEDITOR_TK_RADIUS#></label><span id="tk-radius-val">4px</span></div>
+			<input type="range" id="tk-radius" name="tk_radius" form="te-form" min="0" max="20" step="1" value="4" style="width:100%;">
+		</div>
+		<div class="form-group">
+			<label><#LANG_THEMEEDITOR_TK_FONT#></label>
+			<select id="tk-font" name="tk_font" form="te-form" class="form-control">
+				<option value="base"><#LANG_THEMEEDITOR_FONT_BASE#></option>
+				<option value="system">System</option>
+				<option value="sans">Sans (Helvetica)</option>
+				<option value="serif">Serif (Georgia)</option>
+				<option value="mono">Mono</option>
+			</select>
+		</div>
+
+		<hr style="margin:12px 0;">
+
+		<form method="post" action="?" id="te-form">
+			<input type="hidden" name="mode" value="save">
+			<input type="hidden" name="area" id="te-f-area" value="admin">
+			<input type="hidden" name="scheme" id="te-f-scheme" value="light">
+			<input type="hidden" name="base" id="te-f-base" value="">
+			<div class="form-group">
+				<label><#LANG_THEMEEDITOR_NAME#></label>
+				<input type="text" name="name" id="te-name" class="form-control" placeholder="mytheme" pattern="[a-z0-9_]+">
+			</div>
+			<button type="submit" class="btn btn-success" id="te-save"><i class="glyphicon glyphicon-floppy-disk"></i> <#LANG_THEMEEDITOR_SAVE#></button>
+			<button type="button" class="btn btn-default" id="te-reset"><#LANG_THEMEEDITOR_RESET#></button>
+		</form>
+	</div>
+
+	<div id="te-preview-wrap">
+		<iframe id="te-preview" data-src-base="<#ROOTHTML#>modules/themeeditor/preview.php?v=1" src="about:blank"></iframe>
+		<textarea id="te-css" readonly spellcheck="false"></textarea>
+	</div>
+</div>
+
+<script type="text/javascript">
+	window.TE_THEMES = [#THEMES_JSON#];
+</script>
+<script src="<#ROOTHTML#>js/themeeditor.js"></script>
