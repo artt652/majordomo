@@ -14,16 +14,27 @@ $ctl = new control_modules();
 
 ?>
 <!DOCTYPE html>
-<html>
+<html<?php echo function_exists('mjThemeBsMode') && mjThemeBsMode('admin') !== '' ? ' data-bs-theme="' . mjThemeBsMode('admin') . '"' : ''; ?>>
   <head>
     <meta charset="utf-8">
 
     <script type="text/javascript"  src="<?php echo ROOTHTML;?>3rdparty/jquery/jquery-3.3.1.min.js"></script>
     <script type="text/javascript"  src="<?php echo ROOTHTML;?>3rdparty/jquery/jquery-migrate-3.0.0.min.js"></script>
 
-    <link rel="stylesheet" href="<?php echo ROOTHTML;?>3rdparty/bootstrap/css/bootstrap.min.css" type="text/css">
+    <?php
+    // the editor follows the theme of the panel it is opened from; a theme may style the workspace (blockly.css)
+    if (function_exists('mjThemeLinks')) {
+        echo mjThemeLinks('admin');
+        $blockly_css = mjThemeFile('admin', 'blockly.css');
+        if ($blockly_css !== '') {
+            echo '<link rel="stylesheet" href="' . htmlspecialchars($blockly_css, ENT_QUOTES) . '" type="text/css">';
+        }
+    } else {
+        echo '<link rel="stylesheet" href="' . ROOTHTML . '3rdparty/bootstrap/css/bootstrap.min.css" type="text/css">';
+    }
+    ?>
     <link rel="stylesheet" href="<?php echo ROOTHTML;?>css/fontawesome-compat.css" type="text/css">
-    <script type="text/javascript" src="<?php echo ROOTHTML;?>3rdparty/bootstrap/js/bootstrap.min.js"></script>
+    <?php echo function_exists('mjThemeScripts') ? mjThemeScripts('admin') : '<script type="text/javascript" src="' . ROOTHTML . '3rdparty/bootstrap/js/bootstrap.min.js"></script>'; ?>
 
     <script type="text/javascript" src="blockly_compressed.js"></script>
     <script type="text/javascript" src="blocks_compressed.js"></script>

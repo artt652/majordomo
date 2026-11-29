@@ -88,6 +88,7 @@ function mjThemeFolders($area)
                 'bs' => (int)substr($generation, 2),
                 'css' => $css,
                 'js' => array_map($url, $gen['js']),
+                'dir' => 'css/themes/' . $area . '/' . $generation . '/' . $name . '/',
             );
         }
     }
@@ -185,6 +186,18 @@ function mjThemeBsMode($area, $scheme = null)
 {
     $theme = mjTheme($area, $scheme);
     return $theme['bs'] >= 5 ? $theme['scheme'] : '';
+}
+
+/**
+ * URL of an extra file of the theme folder for one page, e.g. blockly.css; empty if the theme has none
+ */
+function mjThemeFile($area, $file, $scheme = null)
+{
+    $theme = mjTheme($area, $scheme);
+    if (empty($theme['dir']) || !preg_match('/^[a-z0-9_-]+\.css$/', $file) || !is_file(ROOT . $theme['dir'] . $file)) {
+        return '';
+    }
+    return ROOTHTML . $theme['dir'] . $file . '?v=' . filemtime(ROOT . $theme['dir'] . $file);
 }
 
 /**

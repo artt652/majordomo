@@ -1,0 +1,29 @@
+/* MajorDoMo admin theme "light-paper": Blockly editor (3rdparty/googleblockly/index.php).
+   Blockly injects its own CSS after this file, hence the extra "body" in selectors. */
+
+html,
+body {
+	background-color: #faf6ed !important;
+}
+
+body .blocklySvg {
+	background-color: #faf6ed;
+}
+
+body .blocklyMainBackground {
+	fill: #faf6ed;
+	stroke: #ddd3bf;
+}
+
+body .blocklyToolboxDiv {
+	background-color: #efe8d8;
+}
+
+body .blocklyFlyoutBackground {
+	fill: #e6dcc7;
+}
+
+body .blocklyWidgetDiv .goog-menu,
+body .blocklyTooltipDiv {
+	background-color: #fbf8f1;
+}
