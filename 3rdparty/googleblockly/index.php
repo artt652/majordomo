@@ -21,7 +21,15 @@ $ctl = new control_modules();
     <script type="text/javascript"  src="<?php echo ROOTHTML;?>3rdparty/jquery/jquery-3.3.1.min.js"></script>
     <script type="text/javascript"  src="<?php echo ROOTHTML;?>3rdparty/jquery/jquery-migrate-3.0.0.min.js"></script>
 
-    <?php echo getAdminThemeLinks(getAdminTheme('light')); ?>
+    <?php
+    $theme = getAdminTheme();
+    echo getAdminThemeLinks($theme);
+    // optional per-theme styles for the Blockly workspace
+    $blockly_css = isset($theme['dir']) ? $theme['dir'] . 'blockly.css' : '';
+    if ($blockly_css && is_file(ROOT . $blockly_css)) {
+        echo '<link rel="stylesheet" href="' . ROOTHTML . $blockly_css . '?v=' . filemtime(ROOT . $blockly_css) . '" type="text/css">' . "\n";
+    }
+    ?>
     <script type="text/javascript" src="<?php echo ROOTHTML;?>3rdparty/bootstrap/js/bootstrap.min.js"></script>
 
     <script type="text/javascript" src="blockly_compressed.js"></script>

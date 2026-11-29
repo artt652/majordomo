@@ -42,6 +42,7 @@ function getThemeFolders($area)
                 'scheme' => $m[1],
                 'base' => ROOTHTML . $schemes[$m[1]] . '?v=' . filemtime(ROOT . $schemes[$m[1]]),
                 'custom' => ROOTHTML . $custom . '?v=' . filemtime(ROOT . $custom),
+                'dir' => 'css/themes/admin/' . $generation . '/' . $name . '/',
             );
         }
     }
