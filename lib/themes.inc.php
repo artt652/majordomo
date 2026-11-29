@@ -12,12 +12,14 @@
  * Theme folders of an area
  *
  * @param string $area admin or home
- * @return array id => array('id', 'scheme' => light|dark, 'bs' => 3|5, 'css' => list of URLs, 'js' => list of URLs)
+ * @param bool $refresh scan the folders again instead of the list cached for this request
+ * @return array id => array('id', 'scheme' => light|dark, 'bs' => 3|5, 'css' => list of URLs, 'js' => list of URLs, 'dir')
  */
-function mjThemeFolders($area)
+function mjThemeFolders($area, $refresh = false)
 {
     static $cache = array();
-    if (isset($cache[$area])) {
+    // $refresh: scan again, e.g. after the theme editor has written a new folder in this request
+    if (!$refresh && isset($cache[$area])) {
         return $cache[$area];
     }
     $generations = array(
