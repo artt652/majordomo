@@ -75,6 +75,12 @@ function mjThemeId($area, $scheme)
         if ($id !== '' && isset($themes[$id]) && $themes[$id]['scheme'] === $scheme) {
             return $id;
         }
+    } elseif ($area == 'home' && defined('SETTINGS_THEME_VARIANT')) {
+        // the home pages take a variant from the theme setting (or ?theme=)
+        $id = (string)SETTINGS_THEME_VARIANT;
+        if (isset($themes[$id]) && $themes[$id]['scheme'] === $scheme) {
+            return $id;
+        }
     }
     return isset($themes[$scheme]) ? $scheme : '';
 }

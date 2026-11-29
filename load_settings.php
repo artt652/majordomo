@@ -9,7 +9,13 @@ $settings = SQLSelect('SELECT NAME, VALUE FROM settings');
 $total = count($settings);
 
 if (isset($_GET['theme']) && !defined('SETTINGS_THEME')) {
-    Define('SETTINGS_THEME', $_GET['theme']);
+    $mj_theme_get = $_GET['theme'];
+    // a theme variant (dark-navy) keeps SETTINGS_THEME to its scheme; the variant is checked against the theme folders later
+    if (is_string($mj_theme_get) && preg_match('/^(light|dark)-[a-z0-9_]+$/', $mj_theme_get, $mj_m)) {
+        Define('SETTINGS_THEME_VARIANT', $mj_theme_get);
+        $mj_theme_get = $mj_m[1];
+    }
+    Define('SETTINGS_THEME', $mj_theme_get);
 }
 
 if (isset($_GET['disable_websockets'])) {
@@ -35,6 +41,12 @@ for ($i = 0; $i < $total; $i++) {
             $settings[$i]['VALUE'] = $normalized;
             $_SESSION['lang'] = $normalized;
         }
+    }
+    if ($settings[$i]['NAME'] == 'THEME' && !defined('SETTINGS_THEME')
+        && preg_match('/^(light|dark)-[a-z0-9_]+$/', (string)$settings[$i]['VALUE'], $mj_m)) {
+        // home pages theme variant: code that compares SETTINGS_THEME with light/dark keeps working
+        Define('SETTINGS_THEME_VARIANT', $settings[$i]['VALUE']);
+        $settings[$i]['VALUE'] = $mj_m[1];
     }
     if (!defined('SETTINGS_' . $settings[$i]['NAME'])) {
         Define('SETTINGS_' . $settings[$i]['NAME'], $settings[$i]['VALUE']);
@@ -105,6 +117,14 @@ if (!defined('MJ_THEME_LINKS')) {
 }
 if (!defined('MJ_THEMES_JSON')) {
     Define('MJ_THEMES_JSON', MJ_PANEL && $mj_themes_lib ? mjThemesJson('admin') : '{}');
+}
+// Bootstrap theme of the home pages (application, menu, pages, scenes).
+if (!defined('MJ_HOME_THEME_LINKS')) {
+    if ($mj_themes_lib) {
+        Define('MJ_HOME_THEME_LINKS', mjThemeLinks('home', MJ_THEME));
+    } else {
+        Define('MJ_HOME_THEME_LINKS', '<link rel="stylesheet" href="' . ROOTHTML . '3rdparty/bootstrap/css/' . (MJ_THEME == 'dark' ? 'bootstrap_dark.min.css' : 'bootstrap.min.css') . '" type="text/css">');
+    }
 }
 
 if (!defined('SETTINGS_SITE_LANGUAGE')) {

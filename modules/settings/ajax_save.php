@@ -49,7 +49,11 @@ if ($name === 'SITE_LANGUAGE' || $name === 'VOICE_LANGUAGE') {
         exit;
     }
 } elseif ($name === 'THEME') {
-    if (!in_array($value, array('light', 'dark', 'auto'), true)) {
+    $themes_allowed = array('light', 'dark', 'auto');
+    if (function_exists('mjThemeFolders')) {
+        $themes_allowed = array_merge($themes_allowed, array_keys(mjThemeFolders('home')));
+    }
+    if (!in_array($value, $themes_allowed, true)) {
         echo json_encode(array('status' => 'error', 'msg' => 'Unknown theme'));
         exit;
     }

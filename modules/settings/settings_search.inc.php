@@ -226,7 +226,12 @@ if ($res[0]['ID']) {
                 $res[$i]['OPTIONS'][] = array('OPTION_TITLE' => $zone, 'OPTION_VALUE' => $zone, 'SELECTED' => ($zone === $res[$i]['VALUE']) ? 1 : 0);
             }
         } elseif ($res[$i]['NAME'] == 'THEME') {
-            foreach (array('auto', 'light', 'dark') as $theme_code) {
+            $theme_codes = array('auto', 'light', 'dark');
+            if (function_exists('mjThemeFolders')) {
+                // variants of the home pages themes: css/themes/home/bs3/light-<name>, dark-<name>
+                $theme_codes = array_merge($theme_codes, array_diff(array_keys(mjThemeFolders('home')), $theme_codes));
+            }
+            foreach ($theme_codes as $theme_code) {
                 $res[$i]['OPTIONS'][] = array('OPTION_TITLE' => $theme_code, 'OPTION_VALUE' => $theme_code, 'SELECTED' => ($theme_code === $res[$i]['VALUE']) ? 1 : 0);
             }
         }
