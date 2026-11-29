@@ -1,0 +1,78 @@
+/* Undo Darkly rules removed in the MajorDoMo dark theme */
+.glyphicon {
+	-moz-osx-font-smoothing: auto;
+}
+
+.btn {
+	border-width: 1px;
+	-ms-touch-action: auto;
+	touch-action: auto;
+}
+
+.dropup {
+	position: static;
+}
+
+.nav > li > a:hover,
+.nav > li > a:focus {
+	background-color: transparent;
+}
+
+.nav-tabs > li > a:hover {
+	border-color: transparent;
+}
+
+.navbar-brand {
+	height: auto;
+}
+
+.jumbotron p {
+	margin-bottom: 10.5px;
+	font-size: inherit;
+	font-weight: inherit;
+}
+
+.jumbotron > hr {
+	border-top-color: #464545;
+}
+
+.container .jumbotron,
+.container-fluid .jumbotron {
+	padding-right: 30px;
+	padding-left: 30px;
+}
+
+.container-fluid .jumbotron {
+	border-radius: 0;
+}
+
+.jumbotron .container {
+	max-width: none;
+}
+
+/* Navbar collapses below 1231px instead of 768px */
+@media (min-width: 768px) and (max-width: 1230px) {
+	.navbar-collapse {
+		width: auto;
+		border-top: 1px solid transparent;
+		box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+	}
+
+	.navbar-collapse.collapse {
+		display: none !important;
+		height: auto !important;
+		overflow: visible !important;
+	}
+
+	.navbar-collapse.collapse.in {
+		display: block !important;
+		overflow-y: auto !important;
+	}
+
+	.navbar-fixed-top .navbar-collapse,
+	.navbar-static-top .navbar-collapse,
+	.navbar-fixed-bottom .navbar-collapse {
+		padding-right: 15px;
+		padding-left: 15px;
+	}
+}
