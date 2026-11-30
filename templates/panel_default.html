@@ -138,8 +138,18 @@
 								#mjPanelThemeAuto { min-height: 0; padding: 0 5px; margin-left: 5px; font-size: 11px; line-height: 15px; box-shadow: none; }
 								#mjPanelThemeAuto.btn-default { background: transparent; border-color: var(--mj-color-border, #dddddd); color: var(--mj-color-muted, #6a6a6a); }
 								#mjPanelThemeAuto:focus:not(:focus-visible) { outline: 0; }
+								#mjThemePreviewBtn { min-height: 0; padding: 0 6px; margin-left: 5px; font-size: 11px; line-height: 15px; }
+								#mjThemePreviewModal .modal-dialog { width: 760px; max-width: 96%; }
+								#mjThemePreviewModal .modal-body { padding-bottom: 4px; }
+								#mjThemePreviewModal .mj-theme-group { margin: 6px 0 4px; font-size: 12px; font-weight: bold; color: var(--mj-color-muted, #6a6a6a); }
+								#mjThemePreviewModal .mj-theme-card { display: block; margin-bottom: 14px; overflow: hidden; }
+								#mjThemePreviewModal .mj-theme-card img { display: block; width: 100%; height: auto; border: 1px solid var(--mj-color-border, #dddddd); }
+								#mjThemePreviewModal .mj-theme-card .mj-theme-name { display: block; padding: 6px 4px; font-size: 12px; text-align: center; font-weight: bold; }
+								#mjThemePreviewModal .mj-theme-card.active img { border-color: #4792d1; box-shadow: 0 0 0 2px #4792d1; }
+								#mjThemePreviewModal .mj-theme-swatch { height: 120px; border: 1px solid var(--mj-color-border, #dddddd); }
 							</style>
 							<button type="button" class="btn btn-sm btn-default" id="mjPanelThemeAuto" aria-pressed="false" title="<#LANG_THEME_AUTO#>"><#LANG_THEME_AUTO_SHORT#></button>
+							<button type="button" class="btn btn-sm btn-default" id="mjThemePreviewBtn" title="<#LANG_THEME#>"><i class="glyphicon glyphicon-picture"></i></button>
 							<span class="badge" style="background:transparent;padding: 0;margin-left: auto;">
 								<div class="btn-group" data-toggle="buttons">
 									<label class="btn btn-sm btn-primary" style="min-height: 0;padding: 0px 5px;font-size: 11px;background: #474747;color: #fff;border: 0px;">
@@ -166,52 +176,63 @@
 										MJDTheme.set(on ? 'auto' : document.documentElement.getAttribute('data-theme'));
 									});
 									$('input[name=mj_panel_theme]').on('change', function () { if (this.checked) show(false); });
-									// theme variants (dark-<name>, light-<name>): the Dark/Light button becomes a list of them
+									// theme picker: show screenshots of all installed themes instead of a dropdown
 									var themes = MJDTheme.themes || {};
-									$.each(['dark', 'light'], function (n, scheme) {
+									var modal = $('<div class="modal fade" id="mjThemePreviewModal" tabindex="-1" role="dialog">'
+										+ '<div class="modal-dialog"><div class="modal-content">'
+										+ '<div class="modal-header"><button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>'
+										+ '<h4 class="modal-title"><#LANG_THEME#></h4></div>'
+										+ '<div class="modal-body"><div class="row" id="mjThemePreviewGrid"></div></div>'
+										+ '</div></div></div>');
+									$('body').append(modal);
+									var grid = modal.find('#mjThemePreviewGrid');
+									var themeName = function (id) {
+										var m = id.match(/^bs(\d+)-(.*)$/), scheme = themes[id].scheme;
+										var name = m ? m[2] : id;
+										name = name === scheme ? '' : name.substr(scheme.length + 1);
+										if (m) return 'Bootstrap ' + m[1] + (name ? ': ' + name : '');
+										return name || (scheme === 'dark' ? '<#LANG_THEME_DARK#>' : '<#LANG_THEME_LIGHT#>');
+									};
+									$.each(['light', 'dark'], function (n, scheme) {
 										var ids = $.map(themes, function (item, id) { return item.scheme === scheme ? id : null; });
-										if (ids.length < 2) return;
 										// base theme first, then Bootstrap 3 variants, then Bootstrap 5 ones
 										ids.sort(function (a, b) {
 											if (a === scheme || b === scheme) return a === scheme ? -1 : 1;
 											var ga = themes[a].bs || 3, gb = themes[b].bs || 3;
 											return ga !== gb ? ga - gb : (a < b ? -1 : 1);
 										});
-										// dark-navy -> "navy", bs5-dark -> "Bootstrap 5", bs5-dark-navy -> "Bootstrap 5: navy"
-										var themeName = function (id) {
-											var m = id.match(/^bs(\d+)-(.*)$/), name = m ? m[2] : id;
-											name = name === scheme ? '' : name.substr(scheme.length + 1);
-											return m ? 'Bootstrap ' + m[1] + (name ? ': ' + name : '') : name;
-										};
-										var label = $('input[name=mj_panel_theme][data-theme="' + scheme + '"]').closest('label');
-										var title = label.text().trim();
-										var group = $('<div class="btn-group mj-theme-variants"></div>');
-										var toggle = $('<button type="button" class="btn btn-sm dropdown-toggle"></button>')
-											.attr('style', label.attr('style')).append($('<span>').text(title), ' <span class="caret"></span>');
-										var menu = $('<ul class="dropdown-menu" style="left: auto; right: 0; min-width: 0; text-align: left; font-weight: normal;"></ul>');
+										grid.append($('<div class="col-xs-12 mj-theme-group"></div>')
+											.text(scheme === 'dark' ? '<#LANG_THEME_DARK#' : '<#LANG_THEME_LIGHT#>'));
 										$.each(ids, function (k, id) {
-											var a = $('<a href="#"></a>').text(id === scheme ? title : themeName(id));
-											a.on('click', function (e) {
+											var card = $('<div class="col-xs-6 col-sm-4"></div>');
+											var link = $('<a href="#" class="thumbnail mj-theme-card"></a>').attr('data-id', id);
+											if (themes[id].preview) {
+												link.append($('<img>').attr({ src: themes[id].preview, alt: themeName(id) }));
+											} else {
+												link.append($('<div class="mj-theme-swatch"></div>')
+													.css('background', scheme === 'dark' ? '#2b2b2b' : '#ffffff'));
+											}
+											link.append($('<span class="mj-theme-name"></span>').text(themeName(id)));
+											link.on('click', function (e) {
 												e.preventDefault();
-												e.stopPropagation();
+												var radio = $('input[name=mj_panel_theme][data-theme="' + themes[id].scheme + '"]');
 												$('input[name=mj_panel_theme]').prop('checked', false).closest('label').removeClass('active');
+												radio.prop('checked', true).closest('label').addClass('active');
 												show(false);
 												MJDTheme.use(id);
-												menu.find('li').removeClass('active');
-												$(this).parent().addClass('active');
-												group.removeClass('open');
+												modal.find('.mj-theme-card').removeClass('active');
+												link.addClass('active');
+												modal.modal('hide');
 											});
-											$('<li></li>').toggleClass('active', id === MJDTheme.variant(scheme)).append(a).appendTo(menu);
+											grid.append(card.append(link));
 										});
-										// opened by hand: inside data-toggle="buttons" the Bootstrap plugin would treat it as a radio
-										toggle.on('click', function (e) {
-											e.stopPropagation();
-											// only one list open at a time
-											$('.mj-theme-variants').not(group).removeClass('open');
-											group.toggleClass('open');
-										});
-										$(document).on('click', function () { group.removeClass('open'); });
-										group.append(toggle, menu).replaceAll(label);
+									});
+									$('#mjThemePreviewBtn').on('click', function () {
+										var scheme = document.documentElement.getAttribute('data-theme');
+										var active = MJDTheme.variant(scheme);
+										modal.find('.mj-theme-card').removeClass('active')
+											.filter('[data-id="' + active + '"]').addClass('active');
+										modal.modal('show');
 									});
 								})();
 							</script>
