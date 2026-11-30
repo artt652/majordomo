@@ -575,6 +575,18 @@ th[bgcolor="#EEEEEE"] {
 
 }
 
+.device-widget.offline {
+	background-color: var(--bs-secondary-bg);
+
+}
+
+.device-widget.offline,
+.device-widget.offline .device-header,
+.device-widget.offline .device-details {
+	color: #d0d0d0;
+
+}
+
 /* Browser autofill (saved logins): keep the dark field instead of the light autofill background */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,

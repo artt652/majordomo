@@ -8013,6 +8013,18 @@ th[bgcolor="#666666"] {
 	color: #ff8a80 !important;
 }
 
+/* Offline device card: devices.css gives it a light grey background (as the home dark theme does) */
+
+.device-widget.offline {
+	background-color: #1d3252;
+}
+
+.device-widget.offline,
+.device-widget.offline .device-header,
+.device-widget.offline .device-details {
+	color: #c9cfd7;
+}
+
 /* Not generated: former gradient banners keep a coloured stripe (as alerts do in the dark theme) */
 .panel.mj-plaque-market,
 .panel.mj-plaque-ok,

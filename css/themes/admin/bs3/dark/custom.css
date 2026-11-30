@@ -5016,3 +5016,14 @@ th[bgcolor="#666666"] {
 #main-content font[color="red"] {
 	color: #ff8a80 !important;
 }
+
+/* Offline device card: devices.css gives it a light grey background (as the home dark theme does) */
+.device-widget.offline {
+	background-color: #3a3a3a;
+}
+
+.device-widget.offline,
+.device-widget.offline .device-header,
+.device-widget.offline .device-details {
+	color: #d0d0d0;
+}
