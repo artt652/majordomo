@@ -1,5 +1,7 @@
 .device-widget {
     min-width:250px;
+    /* never wider than a narrow column */
+    min-width:min(250px, 100%);
     max-width:350px;
     padding:5px;
     border:1px solid transparent;

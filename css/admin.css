@@ -438,6 +438,12 @@ label.checkbox {
                 display: inline-block;
                 padding: 6px;
         }
+
+        /* Long button captions in toolbars wrap instead of widening the page. */
+        .btn-toolbar > .btn {
+                white-space: normal;
+                max-width: 100%;
+        }
 }
 
 
