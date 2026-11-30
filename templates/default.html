@@ -74,7 +74,7 @@
     </tr>
  <tr>
   <td valign="top" width="350" id="leftPanel">
-  <iframe src="<#ROOTHTML#>menu.html" width="350" height="450" id="navFrame" border="0" frameborder=0 framespacing=0></iframe>
+  <iframe src="<#ROOTHTML#>menu.html<#HOME_THEME_QUERY#>" width="350" height="450" id="navFrame" border="0" frameborder=0 framespacing=0></iframe>
   <!--#<iframe src="<#ROOTHTML#>demos/main/index.html" width="350" height="400" border="0" frameborder=0 framespacing=0 scrolling="auto"></iframe>#-->
   <!--#
   <img src="<#ROOTHTML#>img/0.gif" border="0" width="300" height="1">
@@ -106,7 +106,7 @@
 </div>
 
 <!--#
-  <iframe src="<#ROOTHTML#>pages.html" id='pages_iframe' width="100%" height="100%" border="0" frameborder="0"></iframe>
+  <iframe src="<#ROOTHTML#>pages.html<#HOME_THEME_QUERY#>" id='pages_iframe' width="100%" height="100%" border="0" frameborder="0"></iframe>
 #-->
 
   </td>
@@ -144,7 +144,7 @@ var layoutTimer[#ID#];
           clearTimeout(layoutTimer[#ID#]);
           [#if TYPE="app"#]
            if ($('#tabs-[#ID#]').html()=='...') {
-            $('#tabs-[#ID#]').html('<iframe src="<#ROOTHTML#>popup/[#APP#].html" width=100% height="'+iFrameHeight+'" border="0" frameborder="0"></iframe>');
+            $('#tabs-[#ID#]').html('<iframe src="<#ROOTHTML#>popup/[#APP#].html<#HOME_THEME_QUERY#>" width=100% height="'+iFrameHeight+'" border="0" frameborder="0"></iframe>');
            }
           [#endif TYPE#]
           [#if TYPE="url"#]
@@ -154,7 +154,7 @@ var layoutTimer[#ID#];
           [#endif TYPE#]
           [#if (TYPE="html") || (TYPE="dashboard")#]
            if ($('#tabs-[#ID#]').html()=='...') {
-            $('#tabs-[#ID#]').html('<iframe src="<#ROOTHTML#>page/[#ID#].html" width=100% height="'+iFrameHeight+'" border="0" frameborder="0"></iframe>');
+            $('#tabs-[#ID#]').html('<iframe src="<#ROOTHTML#>page/[#ID#].html<#HOME_THEME_QUERY#>" width=100% height="'+iFrameHeight+'" border="0" frameborder="0"></iframe>');
            }
           [#endif TYPE#]
          } else {

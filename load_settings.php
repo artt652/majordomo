@@ -127,6 +127,12 @@ if (!defined('MJ_THEME_BS_MODE')) {
     Define('MJ_THEME_BS_MODE', $mj_themes_lib ? mjThemeBsMode($mj_theme_area, MJ_THEME) : '');
 }
 
+// ?theme= works for one request: the home pages pass it on to their frames (menu, pages, tabs).
+if (!defined('HOME_THEME_QUERY')) {
+    $mj_theme_get = isset($_GET['theme']) && is_string($_GET['theme']) ? $_GET['theme'] : '';
+    Define('HOME_THEME_QUERY', preg_match('/^(auto|(bs\d+-)?(light|dark)(-[a-z0-9_]+)?)$/', $mj_theme_get) ? '?theme=' . $mj_theme_get : '');
+}
+
 // Bootstrap theme of the home pages (application, menu, pages, scenes).
 if (!defined('MJ_HOME_THEME_LINKS')) {
     if ($mj_themes_lib) {
