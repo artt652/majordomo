@@ -237,10 +237,19 @@ function mjThemesJson($area)
     $list = array();
     foreach (mjThemeFolders($area) as $id => $theme) {
         $list[$id] = array('scheme' => $theme['scheme'], 'bs' => $theme['bs'], 'css' => $theme['css']);
+        // optional screenshot for the visual theme picker
+        $preview = 'img/themes/' . $id . '.png';
+        if (is_file(ROOT . $preview)) {
+            $list[$id]['preview'] = ROOTHTML . $preview;
+        }
     }
     foreach (array('light', 'dark') as $scheme) {
         if (!isset($list[$scheme])) {
             $list[$scheme] = array('scheme' => $scheme, 'bs' => 3, 'css' => array(ROOTHTML . '3rdparty/bootstrap/css/' . mjThemeLegacyFile($area, $scheme)));
+            $preview = 'img/themes/' . $scheme . '.png';
+            if (is_file(ROOT . $preview)) {
+                $list[$scheme]['preview'] = ROOTHTML . $preview;
+            }
         }
     }
     // the JSON goes into a template: no characters the template engine or HTML would parse
